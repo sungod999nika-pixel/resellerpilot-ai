@@ -2385,6 +2385,16 @@ async function loadUserProfile() {
   }
 
   document.getElementById('profileFullName').value = profile.full_name || '';
+  // PERSONALIZED DASHBOARD GREETING
+const welcomeHeading = document.getElementById('dashboardWelcome');
+
+if (welcomeHeading) {
+  const firstName = (profile.full_name || 'Entrepreneur')
+    .trim()
+    .split(' ')[0];
+
+  welcomeHeading.textContent = `Welcome back, ${firstName}! 🚀`;
+}
   document.getElementById('profileUsername').value = profile.username || '';
   document.getElementById('profileEmail').value = user.email || '';
   document.getElementById('profilePhone').value = profile.phone_number || '';
