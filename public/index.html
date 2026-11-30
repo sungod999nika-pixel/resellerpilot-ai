@@ -2284,7 +2284,11 @@ loginBtn.addEventListener('click', async () => {
   }
 
   document.body.classList.add('rp-authenticated');
+
   authMessage.textContent = 'Welcome back!';
+
+  await loadUserProfile();
+
   refreshOrders();
 });
 
