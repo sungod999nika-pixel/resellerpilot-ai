@@ -2347,6 +2347,75 @@ signupBtn.addEventListener('click', async () => {
     'Account created successfully! Please check your email to verify your account, then sign in.';
 });
 
+    // RESELLERPILOT USER PROFILE MANAGEMENT
+
+async function loadUserProfile() {
+  const { data: authData, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !authData.user) return;
+
+  const user = authData.user;
+
+  const { data: profile, error } = await supabaseClient
+    .from('user_profiles')
+    .select('*')
+    .eq('user_id', user.id)
+    .single();
+
+  if (error) {
+    console.error('Profile loading error:', error.message);
+    return;
+  }
+
+  document.getElementById('profileFullName').value = profile.full_name || '';
+  document.getElementById('profileUsername').value = profile.username || '';
+  document.getElementById('profileEmail').value = user.email || '';
+  document.getElementById('profilePhone').value = profile.phone_number || '';
+  document.getElementById('profileCountry').value = profile.country || '';
+  document.getElementById('profileBusiness').value = profile.business_name || '';
+}
+
+// SAVE PROFILE CHANGES
+
+document.getElementById('profileForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const message = document.getElementById('profileMessage');
+
+  const { data: authData } = await supabaseClient.auth.getUser();
+
+  if (!authData.user) {
+    message.textContent = 'Please sign in again.';
+    return;
+  }
+
+  const user = authData.user;
+
+  const updates = {
+    full_name: document.getElementById('profileFullName').value.trim(),
+    username: document.getElementById('profileUsername').value.trim(),
+    phone_number: document.getElementById('profilePhone').value.trim(),
+    country: document.getElementById('profileCountry').value.trim(),
+    business_name: document.getElementById('profileBusiness').value.trim(),
+    updated_at: new Date().toISOString()
+  };
+
+  message.textContent = 'Saving profile...';
+
+  const { error } = await supabaseClient
+    .from('user_profiles')
+    .update(updates)
+    .eq('user_id', user.id);
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = 'Profile updated successfully!';
+});
+
 // CHECK EXISTING LOGIN SESSION
 async function checkAuthSession() {
   const { data, error } = await supabaseClient.auth.getSession();
