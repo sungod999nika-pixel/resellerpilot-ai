@@ -2421,6 +2421,8 @@ document.getElementById('profileForm').addEventListener('submit', async (event) 
 });
 
 // CHECK EXISTING LOGIN SESSION
+// CHECK EXISTING LOGIN SESSION
+
 async function checkAuthSession() {
   const { data, error } = await supabaseClient.auth.getSession();
 
@@ -2431,14 +2433,17 @@ async function checkAuthSession() {
 
   if (data.session) {
     document.body.classList.add('rp-authenticated');
+
+    await loadUserProfile();
+
     refreshOrders();
+
   } else {
     document.body.classList.remove('rp-authenticated');
   }
 }
 
 checkAuthSession();
-refreshOrders();
     window.addEventListener('DOMContentLoaded', () => {
       checkHealth();
       calculateProfit('cost');
