@@ -2534,7 +2534,6 @@ document.getElementById('profileForm').addEventListener('submit', async (event) 
 });
 
 // CHECK EXISTING LOGIN SESSION
-// CHECK EXISTING LOGIN SESSION
 
 async function checkAuthSession() {
   const { data, error } = await supabaseClient.auth.getSession();
@@ -2557,6 +2556,37 @@ async function checkAuthSession() {
 }
 
 checkAuthSession();
+  // SUPABASE LOGOUT
+const logoutBtn = document.getElementById('logoutBtn');
+
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', async () => {
+
+    const confirmLogout = confirm('Are you sure you want to sign out?');
+
+    if (!confirmLogout) return;
+
+    logoutBtn.disabled = true;
+    logoutBtn.textContent = 'Signing out...';
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      alert('Logout failed: ' + error.message);
+      logoutBtn.disabled = false;
+      logoutBtn.textContent = 'Sign Out';
+      return;
+    }
+
+    resellerOrders = [];
+
+    document.body.classList.remove('rp-authenticated');
+
+    refreshOrders();
+
+    alert('You have signed out successfully.');
+  });
+}
     window.addEventListener('DOMContentLoaded', () => {
       checkHealth();
       calculateProfit('cost');
