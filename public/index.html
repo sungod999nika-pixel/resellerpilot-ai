@@ -1808,13 +1808,13 @@ async function saveOrders() {
 
     const user = authData.user;
 
-    // Keep local backup if nobody is signed in
+    // Keep a local backup if nobody is signed in
     if (!user) {
       localStorage.setItem(
         'resellerPilotOrders',
         JSON.stringify(resellerOrders)
       );
-      return;
+      return false;
     }
 
     // Save a private local copy for this account
@@ -1823,7 +1823,7 @@ async function saveOrders() {
       JSON.stringify(resellerOrders)
     );
 
-    // Save orders to the user's Supabase cloud record
+    // Save orders to Supabase cloud
     const { error } = await supabaseClient
       .from('reseller_data')
       .upsert({
@@ -1840,9 +1840,13 @@ async function saveOrders() {
 
     console.log('Orders saved to Supabase successfully.');
 
+    return true;
+
   } catch (error) {
     console.error('Cloud save failed:', error.message);
     alert('Cloud save failed. Your local copy is still available.');
+
+    return false;
   }
 }
   // LOAD ORDERS FROM SUPABASE CLOUD
