@@ -2615,34 +2615,62 @@ const authMessage = document.getElementById('authMessage');
 const loginBtn = document.getElementById('loginBtn');
 const signupBtn = document.getElementById('signupBtn');
 
+
+  // PROFESSIONAL LOGIN HANDLER
 loginBtn.addEventListener('click', async () => {
+
   const email = document.getElementById('authEmail').value.trim();
   const password = document.getElementById('authPassword').value;
 
-  authMessage.textContent = 'Signing in...';
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    authMessage.textContent = error.message;
+  if (!email || !password) {
+    authMessage.textContent = 'Please enter your email and password.';
     return;
   }
 
-  document.body.classList.add('rp-authenticated');
+  const originalText = loginBtn.textContent;
 
-  authMessage.textContent = 'Welcome back!';
+  loginBtn.disabled = true;
+  loginBtn.textContent = 'Signing In...';
+  loginBtn.classList.add('opacity-70', 'cursor-not-allowed');
 
-  await loadUserProfile();
+  authMessage.textContent = 'Securely signing you in...';
 
-await loadOrdersFromCloud();
+  try {
 
-refreshOrders();
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    document.body.classList.add('rp-authenticated');
+
+    authMessage.textContent = 'Welcome back!';
+
+    await loadUserProfile();
+    await loadOrdersFromCloud();
+
+    refreshOrders();
+
+  } catch (error) {
+
+    authMessage.textContent = error.message;
+
+  } finally {
+
+    loginBtn.disabled = false;
+    loginBtn.textContent = originalText;
+    loginBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+
+  }
+
 });
 
+
+// PROFESSIONAL SIGNUP HANDLER
 signupBtn.addEventListener('click', async () => {
+
   const fullName = document.getElementById('authFullName').value.trim();
   const username = document.getElementById('authUsername').value.trim();
   const phone = document.getElementById('authPhone').value.trim();
@@ -2658,6 +2686,11 @@ signupBtn.addEventListener('click', async () => {
     return;
   }
 
+  if (!document.getElementById('authEmail').checkValidity()) {
+    authMessage.textContent = 'Please enter a valid email address.';
+    return;
+  }
+
   if (password.length < 6) {
     authMessage.textContent = 'Password must contain at least 6 characters.';
     return;
@@ -2668,37 +2701,47 @@ signupBtn.addEventListener('click', async () => {
     return;
   }
 
-  if (!document.getElementById('authEmail').checkValidity()) {
-    authMessage.textContent = 'Please enter a valid email address.';
-    return;
-  }
+  const originalText = signupBtn.textContent;
 
-  authMessage.textContent = 'Creating your account...';
   signupBtn.disabled = true;
+  signupBtn.textContent = 'Creating Account...';
+  signupBtn.classList.add('opacity-70', 'cursor-not-allowed');
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: fullName,
-        username: username,
-        phone_number: phone,
-        country: country,
-        business_name: business
+  authMessage.textContent = 'Setting up your business account...';
+
+  try {
+
+    const { error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+          username: username,
+          phone_number: phone,
+          country: country,
+          business_name: business
+        }
       }
-    }
-  });
+    });
 
-  signupBtn.disabled = false;
+    if (error) throw error;
 
-  if (error) {
+    authMessage.textContent =
+      'Account created successfully! Please check your email to verify your account, then sign in.';
+
+  } catch (error) {
+
     authMessage.textContent = error.message;
-    return;
+
+  } finally {
+
+    signupBtn.disabled = false;
+    signupBtn.textContent = originalText;
+    signupBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+
   }
 
-  authMessage.textContent =
-    'Account created successfully! Please check your email to verify your account, then sign in.';
 });
   // AUTHENTICATION SCREEN SWITCH
 const authSwitchBtn = document.getElementById('authSwitchBtn');
