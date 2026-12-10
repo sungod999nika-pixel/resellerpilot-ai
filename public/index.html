@@ -2750,7 +2750,113 @@ authSwitchBtn.addEventListener('click', () => {
   }
 
 });
+// FORGOT PASSWORD
+const forgotPasswordBtn =
+  document.getElementById('forgotPasswordBtn');
 
+forgotPasswordBtn.addEventListener('click', async () => {
+
+  const email = document.getElementById('authEmail').value.trim();
+
+  if (!email) {
+    authMessage.textContent = 'Please enter your email address first.';
+    return;
+  }
+
+  authMessage.textContent = 'Sending password reset email...';
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(
+    email,
+    {
+      redirectTo: window.location.origin
+    }
+  );
+
+  if (error) {
+    authMessage.textContent = error.message;
+    return;
+  }
+
+  authMessage.textContent =
+    'Password reset link sent! Please check your email.';
+});
+
+
+// SHOW PASSWORD RESET SCREEN
+function showPasswordResetScreen() {
+
+  registrationFields.classList.add('hidden');
+
+  document.getElementById('authEmail').parentElement.classList.add('hidden');
+  document.getElementById('authPassword').parentElement.classList.add('hidden');
+
+  loginBtn.classList.add('hidden');
+  signupBtn.classList.add('hidden');
+  forgotPasswordArea.classList.add('hidden');
+
+  authSwitchText.classList.add('hidden');
+  authSwitchBtn.classList.add('hidden');
+
+  document.getElementById('passwordResetFields')
+    .classList.remove('hidden');
+
+  authHeading.textContent = 'Choose a New Password';
+
+  authSubheading.textContent =
+    'Create a secure password for your account.';
+}
+
+
+// DETECT PASSWORD RECOVERY
+supabaseClient.auth.onAuthStateChange((event) => {
+
+  if (event === 'PASSWORD_RECOVERY') {
+    showPasswordResetScreen();
+  }
+
+});
+
+
+// UPDATE PASSWORD
+document.getElementById('updatePasswordBtn')
+  .addEventListener('click', async () => {
+
+    const newPassword =
+      document.getElementById('newPassword').value;
+
+    const confirmNewPassword =
+      document.getElementById('confirmNewPassword').value;
+
+    if (newPassword.length < 6) {
+      authMessage.textContent =
+        'Password must contain at least 6 characters.';
+      return;
+    }
+
+    if (newPassword !== confirmNewPassword) {
+      authMessage.textContent =
+        'Your passwords do not match.';
+      return;
+    }
+
+    const { error } = await supabaseClient.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) {
+      authMessage.textContent = error.message;
+      return;
+    }
+
+    authMessage.textContent =
+      'Password updated successfully! Please sign in.';
+
+    setTimeout(() => {
+      window.location.reload();
+    }, 2000);
+
+  });
+  
     // RESELLERPILOT USER PROFILE MANAGEMENT
 
 async function loadUserProfile() {
