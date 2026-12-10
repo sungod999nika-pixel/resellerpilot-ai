@@ -1845,6 +1845,63 @@ async function saveOrders() {
     alert('Cloud save failed. Your local copy is still available.');
   }
 }
+  // LOAD ORDERS FROM SUPABASE CLOUD
+async function loadOrdersFromCloud() {
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError) throw authError;
+
+    const user = authData.user;
+
+    if (!user) return;
+
+    // Check whether this user already has cloud orders
+    const { data, error } = await supabaseClient
+      .from('reseller_data')
+      .select('data')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (data) {
+      // Cloud data takes priority
+      resellerOrders = Array.isArray(data.data?.orders)
+        ? data.data.orders
+        : [];
+
+    } else {
+      // No cloud record: recover this user's local orders
+      const savedOrders =
+        localStorage.getItem(`resellerPilotOrders_${user.id}`);
+
+      if (savedOrders) {
+        resellerOrders = JSON.parse(savedOrders);
+      } else {
+        resellerOrders = JSON.parse(
+          localStorage.getItem('resellerPilotOrders') || '[]'
+        );
+      }
+
+      // Migrate recovered orders to the cloud
+      await saveOrders();
+    }
+
+    // Update this user's local copy
+    localStorage.setItem(
+      `resellerPilotOrders_${user.id}`,
+      JSON.stringify(resellerOrders)
+    );
+
+    console.log('Orders loaded successfully.');
+
+  } catch (error) {
+    console.error('Cloud loading failed:', error.message);
+    alert('Could not load cloud orders. Please check your connection.');
+  }
+}
 // DATA BACKUP & RESTORE
 
 const exportBackupBtn = document.getElementById('exportBackupBtn');
