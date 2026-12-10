@@ -1885,7 +1885,7 @@ async function loadOrdersFromCloud() {
         resellerOrders = JSON.parse(savedOrders);
             } else {
         const legacyMigrated =
-          localStorage.getItem('resellerPilotLegacyMigrated');
+          localStorage.getItem(`resellerPilotLegacyMigrated_${user.id}`);
 
         if (!legacyMigrated) {
           resellerOrders = JSON.parse(
