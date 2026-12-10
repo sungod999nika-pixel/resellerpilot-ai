@@ -2667,6 +2667,56 @@ signupBtn.addEventListener('click', async () => {
   authMessage.textContent =
     'Account created successfully! Please check your email to verify your account, then sign in.';
 });
+  // AUTHENTICATION SCREEN SWITCH
+const authSwitchBtn = document.getElementById('authSwitchBtn');
+const authSwitchText = document.getElementById('authSwitchText');
+const authHeading = document.getElementById('authHeading');
+const authSubheading = document.getElementById('authSubheading');
+const registrationFields = document.getElementById('registrationFields');
+const forgotPasswordArea = document.getElementById('forgotPasswordArea');
+
+let isSignupMode = false;
+
+authSwitchBtn.addEventListener('click', () => {
+
+  isSignupMode = !isSignupMode;
+
+  authMessage.textContent = '';
+
+  if (isSignupMode) {
+
+    registrationFields.classList.remove('hidden');
+
+    loginBtn.classList.add('hidden');
+    signupBtn.classList.remove('hidden');
+
+    forgotPasswordArea.classList.add('hidden');
+
+    authHeading.textContent = 'Create Your Account';
+    authSubheading.textContent =
+      'Set up your business workspace and start growing.';
+
+    authSwitchText.textContent = 'Already have an account?';
+    authSwitchBtn.textContent = 'Sign In';
+
+  } else {
+
+    registrationFields.classList.add('hidden');
+
+    signupBtn.classList.add('hidden');
+    loginBtn.classList.remove('hidden');
+
+    forgotPasswordArea.classList.remove('hidden');
+
+    authHeading.textContent = 'Welcome Back';
+    authSubheading.textContent =
+      'Sign in to manage and grow your business.';
+
+    authSwitchText.textContent = "Don't have an account?";
+    authSwitchBtn.textContent = 'Create an Account';
+  }
+
+});
 
     // RESELLERPILOT USER PROFILE MANAGEMENT
 
