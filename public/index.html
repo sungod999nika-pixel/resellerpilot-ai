@@ -2811,6 +2811,10 @@ function showPasswordResetScreen() {
 supabaseClient.auth.onAuthStateChange((event) => {
 
   if (event === 'PASSWORD_RECOVERY') {
+
+    // Keep the authentication screen visible
+    document.body.classList.remove('rp-authenticated');
+
     showPasswordResetScreen();
   }
 
