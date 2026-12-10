@@ -2750,6 +2750,65 @@ authSwitchBtn.addEventListener('click', () => {
   }
 
 });
+  // PASSWORD VISIBILITY CONTROLS
+function addPasswordToggle(inputId) {
+
+  const input = document.getElementById(inputId);
+
+  if (!input) return;
+
+  const wrapper = document.createElement('div');
+
+  wrapper.className = 'relative w-full';
+
+  input.parentNode.insertBefore(wrapper, input);
+
+  wrapper.appendChild(input);
+
+  input.classList.add('pr-12');
+
+  const toggle = document.createElement('button');
+
+  toggle.type = 'button';
+
+  toggle.className =
+    'absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-600';
+
+  toggle.innerHTML =
+    '<i data-lucide="eye" class="w-5 h-5"></i>';
+
+  toggle.setAttribute('aria-label', 'Show password');
+
+  toggle.addEventListener('click', () => {
+
+    const showing = input.type === 'text';
+
+    input.type = showing ? 'password' : 'text';
+
+    toggle.innerHTML = showing
+      ? '<i data-lucide="eye" class="w-5 h-5"></i>'
+      : '<i data-lucide="eye-off" class="w-5 h-5"></i>';
+
+    toggle.setAttribute(
+      'aria-label',
+      showing ? 'Show password' : 'Hide password'
+    );
+
+    lucide.createIcons();
+
+  });
+
+  wrapper.appendChild(toggle);
+
+  lucide.createIcons();
+}
+
+[
+  'authPassword',
+  'authConfirmPassword',
+  'newPassword',
+  'confirmNewPassword'
+].forEach(addPasswordToggle);
 // FORGOT PASSWORD
 const forgotPasswordBtn =
   document.getElementById('forgotPasswordBtn');
