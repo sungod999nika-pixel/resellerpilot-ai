@@ -1879,10 +1879,22 @@ async function loadOrdersFromCloud() {
 
       if (savedOrders) {
         resellerOrders = JSON.parse(savedOrders);
-      } else {
-        resellerOrders = JSON.parse(
-          localStorage.getItem('resellerPilotOrders') || '[]'
-        );
+            } else {
+        const legacyMigrated =
+          localStorage.getItem('resellerPilotLegacyMigrated');
+
+        if (!legacyMigrated) {
+          resellerOrders = JSON.parse(
+            localStorage.getItem('resellerPilotOrders') || '[]'
+          );
+
+          localStorage.setItem(
+            'resellerPilotLegacyMigrated',
+            'true'
+          );
+        } else {
+          resellerOrders = [];
+        }
       }
 
       // Migrate recovered orders to the cloud
