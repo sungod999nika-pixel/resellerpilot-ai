@@ -1798,11 +1798,52 @@ try {
   resellerOrders = [];
 }
 
-function saveOrders() {
-  localStorage.setItem(
-    'resellerPilotOrders',
-    JSON.stringify(resellerOrders)
-  );
+// SAVE ORDERS TO SUPABASE CLOUD
+async function saveOrders() {
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError) throw authError;
+
+    const user = authData.user;
+
+    // Keep local backup if nobody is signed in
+    if (!user) {
+      localStorage.setItem(
+        'resellerPilotOrders',
+        JSON.stringify(resellerOrders)
+      );
+      return;
+    }
+
+    // Save a private local copy for this account
+    localStorage.setItem(
+      `resellerPilotOrders_${user.id}`,
+      JSON.stringify(resellerOrders)
+    );
+
+    // Save orders to the user's Supabase cloud record
+    const { error } = await supabaseClient
+      .from('reseller_data')
+      .upsert({
+        user_id: user.id,
+        data: {
+          orders: resellerOrders
+        },
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'user_id'
+      });
+
+    if (error) throw error;
+
+    console.log('Orders saved to Supabase successfully.');
+
+  } catch (error) {
+    console.error('Cloud save failed:', error.message);
+    alert('Cloud save failed. Your local copy is still available.');
+  }
 }
 // DATA BACKUP & RESTORE
 
