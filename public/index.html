@@ -438,69 +438,165 @@ select {
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
 <!-- RESELLERPILOT LOGIN AND REGISTRATION SCREEN -->
-<section id="authScreen" class="min-h-screen flex items-center justify-center p-5 bg-slate-50">
-  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+<section id="authScreen"
+  class="min-h-screen flex items-center justify-center p-4 bg-slate-100">
 
-    <div class="text-center mb-6">
-      <div class="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-2xl font-black mx-auto mb-3">
+  <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+
+    <!-- BRAND HEADER -->
+    <div class="text-center px-6 pt-9 pb-7">
+
+      <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-2xl flex items-center justify-center text-3xl font-black mx-auto mb-4 shadow-lg">
         RP
       </div>
-      <h1 class="text-2xl font-black text-slate-900">ResellerPilot AI</h1>
-      <p class="text-sm text-slate-500 mt-2">Your Smart Business Growth Engine</p>
+
+      <h1 class="text-2xl font-black text-slate-900">
+        ResellerPilot AI
+      </h1>
+
+      <p class="text-sm text-slate-500 mt-2">
+        Your Smart Business Growth Engine
+      </p>
+
+      <div class="mt-5 inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-xs font-bold">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        Secure Business Workspace
+      </div>
+
     </div>
 
-    <form id="authForm" class="space-y-4">
+    <div class="px-6 pb-7">
 
-      <div id="registrationFields" class="space-y-3">
+      <!-- SIGN IN HEADING -->
+      <div class="mb-6">
 
-        <input id="authFullName" type="text"
-          placeholder="Full Name"
-          class="w-full border rounded-xl p-3">
+        <h2 id="authHeading"
+          class="text-xl font-extrabold text-slate-900">
+          Welcome Back
+        </h2>
 
-        <input id="authUsername" type="text"
-          placeholder="Choose a Username"
-          class="w-full border rounded-xl p-3">
-
-        <input id="authPhone" type="tel"
-          placeholder="Phone Number"
-          class="w-full border rounded-xl p-3">
-
-        <input id="authCountry" type="text"
-          placeholder="Country"
-          class="w-full border rounded-xl p-3">
-
-        <input id="authBusiness" type="text"
-          placeholder="Business Name (Optional)"
-          class="w-full border rounded-xl p-3">
-
-        <input id="authConfirmPassword" type="password"
-          placeholder="Confirm Password"
-          class="w-full border rounded-xl p-3">
+        <p id="authSubheading"
+          class="text-sm text-slate-500 mt-1">
+          Sign in to manage and grow your business.
+        </p>
 
       </div>
 
-      <input id="authEmail" type="email" required
-        placeholder="Email Address"
-        class="w-full border rounded-xl p-3">
+      <form id="authForm" class="space-y-4">
 
-      <input id="authPassword" type="password" required minlength="6"
-        placeholder="Password"
-        class="w-full border rounded-xl p-3">
+        <!-- REGISTRATION FIELDS -->
+        <div id="registrationFields"
+          class="hidden space-y-3">
 
-      <button id="loginBtn" type="button"
-        class="w-full bg-blue-600 text-white font-bold rounded-xl p-3">
-        Sign In
-      </button>
+          <input id="authFullName" type="text"
+            placeholder="Full Name"
+            autocomplete="name"
+            class="w-full border border-slate-200 bg-slate-50 rounded-xl p-3.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
 
-      <button id="signupBtn" type="button"
-        class="w-full bg-slate-100 text-slate-800 font-bold rounded-xl p-3">
-        Create Account
-      </button>
+          <input id="authUsername" type="text"
+            placeholder="Choose a Username"
+            autocomplete="nickname"
+            class="w-full border border-slate-200 bg-slate-50 rounded-xl p-3.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
 
-      <p id="authMessage" class="text-sm text-center text-slate-600"></p>
+          <input id="authPhone" type="tel"
+            placeholder="Phone Number"
+            autocomplete="tel"
+            class="w-full border border-slate-200 bg-slate-50 rounded-xl p-3.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
 
-    </form>
+          <input id="authCountry" type="text"
+            placeholder="Country"
+            autocomplete="country-name"
+            class="w-full border border-slate-200 bg-slate-50 rounded-xl p-3.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+
+          <input id="authBusiness" type="text"
+            placeholder="Business Name (Optional)"
+            class="w-full border border-slate-200 bg-slate-50 rounded-xl p-3.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+
+          <input id="authConfirmPassword" type="password"
+            placeholder="Confirm Password"
+            autocomplete="new-password"
+            class="w-full border border-slate-200 bg-slate-50 rounded-xl p-3.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+
+        </div>
+
+        <!-- EMAIL -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-2">
+            Email Address
+          </label>
+
+          <input id="authEmail" type="email" required
+            placeholder="you@example.com"
+            autocomplete="email"
+            class="w-full border border-slate-200 bg-slate-50 rounded-xl p-3.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+        </div>
+
+        <!-- PASSWORD -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-2">
+            Password
+          </label>
+
+          <input id="authPassword" type="password"
+            required minlength="6"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            class="w-full border border-slate-200 bg-slate-50 rounded-xl p-3.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+        </div>
+
+        <!-- FORGOT PASSWORD -->
+        <div id="forgotPasswordArea" class="text-right">
+          <button type="button" id="forgotPasswordBtn"
+            class="text-sm font-bold text-blue-600">
+            Forgot Password?
+          </button>
+        </div>
+
+        <!-- SIGN IN -->
+        <button id="loginBtn" type="button"
+          class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-xl p-4 shadow-md hover:opacity-95 transition">
+          Sign In
+        </button>
+
+        <!-- CREATE ACCOUNT -->
+        <button id="signupBtn" type="button"
+          class="hidden w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-xl p-4 shadow-md hover:opacity-95 transition">
+          Create Account
+        </button>
+
+        <!-- VIEW SWITCH -->
+        <div class="text-center pt-3">
+
+          <p id="authSwitchText"
+            class="text-sm text-slate-500">
+            Don't have an account?
+          </p>
+
+          <button type="button" id="authSwitchBtn"
+            class="text-sm font-extrabold text-blue-600 mt-1">
+            Create an Account
+          </button>
+
+        </div>
+
+        <!-- AUTH MESSAGE -->
+        <p id="authMessage"
+          class="text-sm text-center text-slate-600 pt-2">
+        </p>
+
+      </form>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="bg-slate-50 border-t border-slate-100 px-6 py-4 text-center">
+      <p class="text-xs text-slate-400">
+        © 2026 ResellerPilot AI. Your business, powered by intelligence.
+      </p>
+    </div>
+
   </div>
+
 </section>
   <!-- RESELLERPILOT PREMIUM HEADER -->
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-sm">
