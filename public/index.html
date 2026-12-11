@@ -2861,7 +2861,12 @@ function showNotification(message, type = 'success') {
   }, 4000);
 }
   // TEST NOTIFICATIONS
-showNotification('ResellerPilot AI notifications are working!', 'success');
+document.addEventListener('DOMContentLoaded', () => {
+  showNotification(
+    'ResellerPilot AI notifications are working!',
+    'success'
+  );
+});
   // PASSWORD VISIBILITY CONTROLS
 function addPasswordToggle(inputId) {
 
