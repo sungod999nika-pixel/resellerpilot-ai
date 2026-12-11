@@ -2047,10 +2047,11 @@ if (migrationSaved) {
 
     console.log('Orders loaded successfully.');
 
-  } catch (error) {
-  console.error('Cloud loading failed:', error);
-  alert('Cloud loading failed: ' + error.message);
+    } catch (error) {
+    console.error('Cloud loading failed:', error);
+    alert('Cloud loading failed: ' + error.message);
   }
+}
 // DATA BACKUP & RESTORE
 
 const exportBackupBtn = document.getElementById('exportBackupBtn');
