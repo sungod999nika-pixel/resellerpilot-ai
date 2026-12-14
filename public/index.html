@@ -1571,7 +1571,57 @@ class="group text-left bg-white p-6 rounded-3xl border border-slate-200/80 shado
             <p id="profileMessage" class="text-sm text-center"></p>
 
     </form>
+<!-- CHANGE PASSWORD -->
+<div class="mt-6 border-t border-slate-200 pt-5">
 
+  <div class="flex items-center gap-3 mb-4">
+    <div class="w-11 h-11 bg-blue-100 rounded-xl flex items-center justify-center">
+      <i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i>
+    </div>
+
+    <div>
+      <h3 class="font-extrabold text-slate-900">Change Password</h3>
+      <p class="text-xs text-slate-500">Keep your account secure</p>
+    </div>
+  </div>
+
+  <form id="changePasswordForm" class="space-y-3">
+
+    <input
+      id="currentAccountPassword"
+      type="password"
+      required
+      placeholder="Current Password"
+      class="w-full border border-slate-300 rounded-xl p-3">
+
+    <input
+      id="newAccountPassword"
+      type="password"
+      required
+      minlength="6"
+      placeholder="New Password (minimum 6 characters)"
+      class="w-full border border-slate-300 rounded-xl p-3">
+
+    <input
+      id="confirmAccountPassword"
+      type="password"
+      required
+      minlength="6"
+      placeholder="Confirm New Password"
+      class="w-full border border-slate-300 rounded-xl p-3">
+
+    <button
+      type="submit"
+      id="changePasswordBtn"
+      class="w-full bg-blue-600 text-white font-bold rounded-xl p-3 hover:bg-blue-700 transition">
+      Update Password
+    </button>
+
+    <p id="changePasswordMessage"
+       class="text-sm text-center"></p>
+
+  </form>
+</div>
     <button
       type="button"
       id="logoutBtn"
