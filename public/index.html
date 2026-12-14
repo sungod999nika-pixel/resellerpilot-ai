@@ -3167,7 +3167,87 @@ document.getElementById('profileForm').addEventListener('submit', async (event) 
 
   message.textContent = 'Profile updated successfully!';
 });
+// CHANGE ACCOUNT PASSWORD
 
+document.getElementById('changePasswordForm')
+  .addEventListener('submit', async (event) => {
+
+    event.preventDefault();
+
+    const message = document.getElementById('changePasswordMessage');
+    const button = document.getElementById('changePasswordBtn');
+
+    const currentPassword =
+      document.getElementById('currentAccountPassword').value;
+
+    const newPassword =
+      document.getElementById('newAccountPassword').value;
+
+    const confirmPassword =
+      document.getElementById('confirmAccountPassword').value;
+
+    if (newPassword.length < 6) {
+      message.textContent = 'Password must contain at least 6 characters.';
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      message.textContent = 'New passwords do not match.';
+      return;
+    }
+
+    if (currentPassword === newPassword) {
+      message.textContent = 'Choose a different password.';
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Updating Password...';
+    message.textContent = 'Verifying your account...';
+
+    try {
+      const { data: authData, error: authError } =
+        await supabaseClient.auth.getUser();
+
+      if (authError) throw authError;
+
+      const user = authData.user;
+
+      if (!user || !user.email) {
+        throw new Error('Please sign in again.');
+      }
+
+      // Verify current password
+      const { error: verifyError } =
+        await supabaseClient.auth.signInWithPassword({
+          email: user.email,
+          password: currentPassword
+        });
+
+      if (verifyError) {
+        throw new Error('Your current password is incorrect.');
+      }
+
+      // Update password
+      const { error: updateError } =
+        await supabaseClient.auth.updateUser({
+          password: newPassword
+        });
+
+      if (updateError) throw updateError;
+
+      message.textContent = 'Password updated successfully!';
+
+      document.getElementById('changePasswordForm').reset();
+
+    } catch (error) {
+      message.textContent = error.message;
+
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Update Password';
+    }
+  });
 // CHECK EXISTING LOGIN SESSION
 
 async function checkAuthSession() {
