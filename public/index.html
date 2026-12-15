@@ -2303,13 +2303,68 @@ let ordersChart = null;
         ]
       },
       options: {
-        responsive: true,
-        scales: {
-          y: { beginAtZero: true }
+  responsive: true,
+  maintainAspectRatio: false,
+
+  interaction: {
+    intersect: false,
+    mode: 'index'
+  },
+
+  plugins: {
+    legend: {
+      display: true,
+      position: 'bottom',
+      labels: {
+        usePointStyle: true,
+        padding: 20,
+        font: {
+          size: 12,
+          weight: 'bold'
         }
       }
-    });
+    },
+
+    tooltip: {
+      backgroundColor: '#0f172a',
+      titleFont: {
+        size: 13,
+        weight: 'bold'
+      },
+      bodyFont: {
+        size: 12
+      },
+      padding: 12,
+      cornerRadius: 10
+    }
+  },
+
+  scales: {
+    x: {
+      grid: {
+        display: false
+      },
+      border: {
+        display: false
+      }
+    },
+
+    y: {
+      beginAtZero: true,
+      border: {
+        display: false
+      },
+      grid: {
+        color: '#f1f5f9'
+      },
+      ticks: {
+        callback: function(value) {
+          return '₦' + Number(value).toLocaleString('en-NG');
+        }
+      }
+    }
   }
+}
 
   if (ordersChart) {
     ordersChart.data.labels = labels;
