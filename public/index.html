@@ -2385,10 +2385,46 @@ let ordersChart = null;
 }]
       },
       options: {
-        responsive: true,
-        scales: {
-          y: { beginAtZero: true, ticks: { precision: 0 } }
-        }
+  responsive: true,
+  maintainAspectRatio: false,
+
+  plugins: {
+    legend: {
+      display: false
+    },
+    tooltip: {
+      backgroundColor: '#0f172a',
+      padding: 12,
+      cornerRadius: 10,
+      titleFont: {
+        weight: 'bold'
+      }
+    }
+  },
+
+  scales: {
+    x: {
+      grid: {
+        display: false
+      },
+      border: {
+        display: false
+      }
+    },
+    y: {
+      beginAtZero: true,
+      border: {
+        display: false
+      },
+      grid: {
+        color: '#f1f5f9'
+      },
+      ticks: {
+        precision: 0,
+        stepSize: 1
+      }
+    }
+  }
       }
     });
   }
