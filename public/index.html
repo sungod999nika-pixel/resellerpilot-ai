@@ -472,6 +472,49 @@ select {
   padding-top: 28px !important;
   padding-bottom: 28px !important;
 }
+    /* ===== PREMIUM AI TOOLS GRID ===== */
+
+.rp-tools-grid > button {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff, #f8fafc) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 22px !important;
+  padding: 22px !important;
+  min-height: 220px !important;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04) !important;
+  transition: all .25s ease !important;
+}
+
+.rp-tools-grid > button:hover {
+  transform: translateY(-5px);
+  border-color: #a7f3d0 !important;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09) !important;
+}
+
+.rp-tools-grid > button h3 {
+  color: #14213d !important;
+  font-size: 15px !important;
+  font-weight: 850 !important;
+}
+
+.rp-tools-grid > button p {
+  color: #64748b !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+
+.rp-tools-grid > button > div:first-child {
+  border-radius: 15px !important;
+  width: 50px !important;
+  height: 50px !important;
+}
+
+@media (max-width: 640px) {
+  .rp-tools-grid > button {
+    min-height: 190px !important;
+    padding: 20px !important;
+  }
+}
 </style>
 
 <!-- SUPABASE DATABASE LIBRARY -->
