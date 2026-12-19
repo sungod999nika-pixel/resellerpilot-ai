@@ -2376,9 +2376,13 @@ let ordersChart = null;
       data: {
         labels,
         datasets: [{
-          label: 'Orders',
-          data: ordersData
-        }]
+  label: 'Orders',
+  data: ordersData,
+  backgroundColor: '#10b981',
+  borderRadius: 8,
+  maxBarThickness: 32,
+  hoverBackgroundColor: '#059669'
+}]
       },
       options: {
         responsive: true,
