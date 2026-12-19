@@ -2287,17 +2287,27 @@ let ordersChart = null;
         labels,
         datasets: [
           {
-            label: 'Revenue (₦)',
-            data: revenueData,
-            borderWidth: 3,
-            tension: 0.4
-          },
-          {
-            label: 'Profit (₦)',
-            data: profitData,
-            borderWidth: 3,
-            tension: 0.4
-          }
+  label: 'Revenue (₦)',
+  data: revenueData,
+  borderColor: '#059669',
+  backgroundColor: 'rgba(5, 150, 105, 0.10)',
+  borderWidth: 3,
+  fill: true,
+  tension: 0.4,
+  pointRadius: 3,
+  pointHoverRadius: 6
+},
+{
+  label: 'Profit (₦)',
+  data: profitData,
+  borderColor: '#6366f1',
+  backgroundColor: 'rgba(99, 102, 241, 0.08)',
+  borderWidth: 3,
+  fill: true,
+  tension: 0.4,
+  pointRadius: 3,
+  pointHoverRadius: 6
+}
         ]
       },
       options: {
