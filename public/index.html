@@ -1969,6 +1969,9 @@ class="group text-left bg-white p-6 rounded-3xl border border-slate-200/80 shado
   if (dashboard) dashboard.classList.remove('active');
 
   const target = document.getElementById(id);
+      console.log("Clicked tab:", id);
+console.log("Dashboard found:", !!document.getElementById('dashboardHome'));
+console.log("Dashboard classes:", document.getElementById('dashboardHome')?.className);
   if (target) target.classList.add('active');
 
   document.querySelectorAll('.tool-tab').forEach(b => {
