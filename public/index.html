@@ -2715,9 +2715,9 @@ if (period === 7 || period === 30) {
 
 });
 
-  const revenueData = Array(7).fill(0);
-  const profitData = Array(7).fill(0);
-  const ordersData = Array(7).fill(0);
+  const revenueData = Array(dates.length).fill(0);
+const profitData = Array(dates.length).fill(0);
+const ordersData = Array(dates.length).fill(0);
 
   resellerOrders.forEach(order => {
     if (!order.createdAt) return;
