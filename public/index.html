@@ -2666,12 +2666,28 @@ window.setAnalyticsPeriod = setAnalyticsPeriod;
   if (!salesCanvas || !ordersCanvas) return;
 
   const dates = [];
+const period = selectedAnalyticsPeriod;
 
-  for (let i = 6; i >= 0; i--) {
+if (period === 7 || period === 30) {
+
+  for (let i = period - 1; i >= 0; i--) {
     const date = new Date();
+    date.setHours(0, 0, 0, 0);
     date.setDate(date.getDate() - i);
     dates.push(date);
   }
+
+} else {
+
+  for (let i = 11; i >= 0; i--) {
+    const now = new Date();
+
+    dates.push(
+      new Date(now.getFullYear(), now.getMonth() - i, 1)
+    );
+  }
+
+}
 
   const labels = dates.map(date =>
     date.toLocaleDateString('en-GB', {
