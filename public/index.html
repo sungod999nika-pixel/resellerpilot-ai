@@ -2725,9 +2725,15 @@ const ordersData = Array(dates.length).fill(0);
     const date = new Date(order.createdAt);
     if (isNaN(date.getTime())) return;
 
-    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    let key;
 
-    const index = dateKeys.indexOf(key);
+if (period === 365) {
+  key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+} else {
+  key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+const index = dateKeys.indexOf(key);
     if (index === -1) return;
 
     ordersData[index]++;
