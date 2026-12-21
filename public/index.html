@@ -1964,7 +1964,14 @@ class="group text-left bg-white p-6 rounded-3xl border border-slate-200/80 shado
     navBtn.classList.remove('bg-slate-100', 'text-slate-600');
     navBtn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
   }
+// Update desktop sidebar active state
+document.querySelectorAll('#desktopSidebar .rp-sidebar-link').forEach(button => {
+  const isActive = button.getAttribute('onclick')?.includes(
+    "switchTab('" + id + "')"
+  );
 
+  button.classList.toggle('active', isActive);
+});
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
