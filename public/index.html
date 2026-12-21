@@ -1034,9 +1034,12 @@ select {
 
 <div class="rp-sidebar-label">ACCOUNT</div>
 
-<button onclick="switchTab('feature-profile')" class="rp-sidebar-link">
-  <i data-lucide="user-round"></i>
-  <span>My Profile</span>
+<button
+  type="button"
+  onclick="document.getElementById('logoutBtn')?.click()"
+  class="rp-sidebar-link">
+  <i data-lucide="log-out"></i>
+  <span>Sign Out</span>
 </button>
 
 <div class="rp-sidebar-footer">
