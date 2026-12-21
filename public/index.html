@@ -2641,6 +2641,22 @@ function orderMoney(amount) {
 
   let salesChart = null;
 let ordersChart = null;
+  let selectedAnalyticsPeriod = 7;
+
+function setAnalyticsPeriod(period) {
+  selectedAnalyticsPeriod = Number(period);
+
+  document.querySelectorAll('.analytics-period').forEach(button => {
+    button.classList.toggle(
+      'active-period',
+      Number(button.dataset.period) === selectedAnalyticsPeriod
+    );
+  });
+
+  updateSalesCharts();
+}
+
+window.setAnalyticsPeriod = setAnalyticsPeriod;
   function updateSalesCharts() {
   if (typeof Chart === 'undefined') return;
 
