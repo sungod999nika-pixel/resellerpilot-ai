@@ -2706,9 +2706,14 @@ if (period === 7 || period === 30) {
 });
 
   const dateKeys = dates.map(date => {
-    const d = new Date(date);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  });
+
+  if (period === 365) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+});
 
   const revenueData = Array(7).fill(0);
   const profitData = Array(7).fill(0);
