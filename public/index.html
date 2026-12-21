@@ -515,6 +515,154 @@ select {
     padding: 20px !important;
   }
 }
+    /* ==================================
+   RESELLERPILOT DESKTOP SIDEBAR
+================================== */
+
+#desktopSidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+
+  #desktopSidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    padding: 25px 16px;
+    background: #111c35;
+    color: white;
+    z-index: 35;
+    overflow-y: auto;
+  }
+
+  .rp-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 30px;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+    margin-bottom: 25px;
+  }
+
+  .rp-sidebar-logo {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#3156d9,#10b981);
+    font-weight: 900;
+    font-size: 17px;
+  }
+
+  .rp-sidebar-brand h2 {
+    color: white;
+    font-size: 15px;
+    font-weight: 850;
+  }
+
+  .rp-sidebar-brand h2 span {
+    color: #34d399;
+  }
+
+  .rp-sidebar-brand p {
+    color: #94a3b8;
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+
+  .rp-sidebar-label {
+    color: #8492a9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    padding: 12px 10px 8px;
+  }
+
+  .rp-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 13px;
+    margin-bottom: 4px;
+    border-radius: 11px;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 650;
+    text-align: left;
+    transition: .2s ease;
+  }
+
+  .rp-sidebar-link i {
+    width: 18px;
+    height: 18px;
+  }
+
+  .rp-sidebar-link:hover {
+    background: rgba(255,255,255,.08);
+    color: white;
+  }
+
+  .rp-sidebar-link.active {
+    background: #3156d9;
+    color: white;
+    box-shadow: 0 5px 15px rgba(49,86,217,.25);
+  }
+
+  .rp-sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 18px 8px 5px;
+    border-top: 1px solid rgba(255,255,255,.10);
+  }
+
+  .rp-sidebar-status {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #34d399;
+  }
+
+  .rp-sidebar-footer strong {
+    font-size: 11px;
+    color: white;
+  }
+
+  .rp-sidebar-footer p {
+    font-size: 9px;
+    color: #94a3b8;
+    margin-top: 3px;
+  }
+
+  /* Shift existing header and content */
+  header {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+  }
+
+  main {
+    margin-left: 260px !important;
+    width: calc(100% - 260px) !important;
+    max-width: none !important;
+    padding: 28px 30px 50px !important;
+  }
+
+  /* Hide mobile menu button on desktop */
+  header button[onclick="toggleDrawer()"] {
+    display: none !important;
+  }
+
+}
 </style>
 
 <!-- SUPABASE DATABASE LIBRARY -->
@@ -821,7 +969,50 @@ select {
   </div>
 
 </header>
-
+<!-- RESELLERPILOT DESKTOP SIDEBAR --><aside id="desktopSidebar">  <div class="rp-sidebar-brand">
+    <div class="rp-sidebar-logo">RP</div>
+    <div>
+      <h2>ResellerPilot <span>AI</span></h2>
+      <p>YOUR BUSINESS PARTNER</p>
+    </div>
+  </div>  <div class="rp-sidebar-label">WORKSPACE</div>  <button onclick="switchTab('dashboardHome')" class="rp-sidebar-link">
+    <i data-lucide="layout-dashboard"></i>
+    <span>Dashboard</span>
+  </button>  <div class="rp-sidebar-label">AI BUSINESS TOOLS</div>  <button onclick="switchTab('feature-ads')" class="rp-sidebar-link">
+    <i data-lucide="megaphone"></i>
+    <span>AI Ad Generator</span>
+  </button>  <button onclick="switchTab('feature-desc')" class="rp-sidebar-link">
+    <i data-lucide="file-text"></i>
+    <span>Product Descriptions</span>
+  </button>  <button onclick="switchTab('feature-reply')" class="rp-sidebar-link">
+    <i data-lucide="message-circle"></i>
+    <span>Customer Replies</span>
+  </button>  <button onclick="switchTab('feature-calc')" class="rp-sidebar-link">
+    <i data-lucide="calculator"></i>
+    <span>Profit Calculator</span>
+  </button>  <button onclick="switchTab('feature-social')" class="rp-sidebar-link">
+    <i data-lucide="share-2"></i>
+    <span>Social Media</span>
+  </button>  <button onclick="switchTab('feature-promo')" class="rp-sidebar-link">
+    <i data-lucide="calendar-days"></i>
+    <span>Promotion Planner</span>
+  </button>  <button onclick="switchTab('feature-orders')" class="rp-sidebar-link">
+    <i data-lucide="shopping-bag"></i>
+    <span>Sales & Orders</span>
+  </button>  <button onclick="switchTab('feature-customers')" class="rp-sidebar-link">
+    <i data-lucide="users"></i>
+    <span>Customers</span>
+  </button>  <div class="rp-sidebar-label">ACCOUNT</div>  <button onclick="switchTab('feature-profile')" class="rp-sidebar-link">
+    <i data-lucide="user-round"></i>
+    <span>My Profile</span>
+  </button>  <div class="rp-sidebar-footer">
+    <div class="rp-sidebar-status"></div>
+    <div>
+      <strong>ResellerPilot AI</strong>
+      <p>Your business growth partner</p>
+    </div>
+  </div></aside>
+<!-- END DESKTOP SIDEBAR -->
   <!-- Slide-Over Drawer -->
   <div id="drawerBackdrop" onclick="toggleDrawer()" class="fixed inset-0 bg-slate-900/50 z-50 opacity-0 pointer-events-none transition-opacity duration-200"></div>
   <aside id="menuDrawer" class="fixed top-0 left-0 bottom-0 w-64 bg-white z-50 shadow-2xl -translate-x-full transition-transform duration-200 flex flex-col p-4 space-y-2">
