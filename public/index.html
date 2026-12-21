@@ -2837,7 +2837,54 @@ let ordersChart = null;
   const products = completed.reduce(
     (sum, order) => sum + order.quantity, 0
   );
+// UPDATE BUSINESS ANALYTICS SUMMARY
 
+const analyticsRevenue = document.getElementById('analyticsRevenue');
+const analyticsProfit = document.getElementById('analyticsProfit');
+const analyticsBestProduct = document.getElementById('analyticsBestProduct');
+const analyticsCompletion = document.getElementById('analyticsCompletion');
+
+// Total Revenue
+if (analyticsRevenue) {
+  analyticsRevenue.textContent = orderMoney(revenue);
+}
+
+// Net Profit
+if (analyticsProfit) {
+  analyticsProfit.textContent = orderMoney(profit);
+}
+
+// Best-Selling Product
+const productSales = {};
+
+completed.forEach(order => {
+  const name = (order.product || 'Unnamed product').trim();
+  const quantity = Number(order.quantity || 0);
+
+  productSales[name] = (productSales[name] || 0) + quantity;
+});
+
+const bestProduct = Object.entries(productSales)
+  .sort((a, b) => b[1] - a[1])[0];
+
+if (analyticsBestProduct) {
+  analyticsBestProduct.textContent = bestProduct
+    ? bestProduct[0]
+    : 'No sales yet';
+}
+
+// Order Completion Rate
+const deliveredOrders = resellerOrders.filter(
+  order => order.status === 'Delivered'
+).length;
+
+const completionRate = resellerOrders.length
+  ? Math.round((deliveredOrders / resellerOrders.length) * 100)
+  : 0;
+
+if (analyticsCompletion) {
+  analyticsCompletion.textContent = completionRate + '%';
+}
   document.getElementById('orderTotal').textContent =
     resellerOrders.length;
 
