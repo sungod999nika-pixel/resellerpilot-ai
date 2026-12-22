@@ -2385,7 +2385,26 @@ window.switchTab = switchTab;
         banner.classList.remove('hidden');
       }
     }
+async function requestCustomerResearch(product, details, audience) {
+  const res = await fetch('/api/research', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      product,
+      details,
+      audience,
+      country: 'Nigeria'
+    })
+  });
 
+  const data = await res.json();
+
+  if (!res.ok || !data.success || !data.research) {
+    throw new Error(data.error || 'Customer research failed.');
+  }
+
+  return data.research;
+}
     // ==================================
 // SALES & ORDER MANAGER
 // ==================================
