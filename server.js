@@ -201,7 +201,147 @@ const server = http.createServer(async (req, res) => {
       });
     }
   }
+// CUSTOMER RESEARCH ENGINE
+if (pathname === '/api/research' && req.method === 'POST') {
 
+if (!GEMINI_API_KEY) {
+  return sendJSON(res, 500, {
+    success: false,
+    error: 'Gemini API key is missing.'
+  });
+}
+
+try {
+  let body = '';
+
+  for await (const chunk of req) {
+    body += chunk;
+
+    if (body.length > 20000) {
+      return sendJSON(res, 413, {
+        success: false,
+        error: 'Research request is too large.'
+      });
+    }
+  }
+
+  const input = JSON.parse(body || '{}');
+
+  const product = String(input.product || '').trim();
+  const details = String(input.details || '').trim();
+  const country = String(input.country || 'Nigeria').trim();
+  const audience = String(input.audience || '').trim();
+
+  if (!product) {
+    return sendJSON(res, 400, {
+      success: false,
+      error: 'Product name is required.'
+    });
+  }
+
+  if (product.length > 300 || details.length > 3000 ||
+      country.length > 100 || audience.length > 500) {
+    return sendJSON(res, 400, {
+      success: false,
+      error: 'One or more research fields are too long.'
+    });
+  }
+
+  const researchPrompt = `
+
+Analyze this product and develop a professional customer research profile.
+
+PRODUCT: ${product}
+PRODUCT DETAILS: ${details || 'Not provided'}
+TARGET COUNTRY: ${country}
+PREFERRED AUDIENCE: ${audience || 'Identify the most suitable audience'}
+
+Return your analysis using these sections:
+
+1. IDEAL TARGET AUDIENCE
+   Identify the most likely customer groups, their characteristics and needs.
+
+2. CUSTOMER PAIN POINTS
+   Identify the problems and frustrations these customers may experience.
+
+3. CUSTOMER DESIRES
+   Explain the outcomes and improvements they are looking for.
+
+4. BUYING MOTIVATIONS
+   Explain what could motivate them to purchase this product.
+
+5. BUYING OBJECTIONS
+   Identify possible reasons they might hesitate to buy.
+
+6. PRODUCT BENEFITS
+   Connect the provided product features to relevant customer benefits.
+   Never invent product features or unsupported claims.
+
+7. UNIQUE SELLING PROPOSITION
+   Suggest what could make this product appealing compared with alternatives.
+   Do not invent competitive advantages.
+
+8. MARKETING ANGLES
+   Suggest five persuasive marketing approaches.
+
+9. CUSTOMER LANGUAGE
+   Suggest natural phrases and expressions that could resonate with this audience.
+
+10. COPYWRITING STRATEGY
+    Recommend the best tone, emotional approach and call to action.
+
+IMPORTANT:
+
+- Think like an experienced professional marketing copywriter.
+
+- Focus on customer psychology and buying behaviour.
+
+- Adapt recommendations to the specified country.
+
+- Clearly distinguish assumptions from confirmed product information.
+
+- Do not invent market statistics or pretend to have conducted live customer research.
+
+- Be specific, practical and commercially useful.
+  `;
+  
+  const systemInstruction = `
+
+You are the Senior Customer Research Strategist for ResellerPilot AI.
+
+Your job is to understand customers before creating marketing content.
+
+Think like a professional copywriter, consumer behaviour researcher
+and marketing strategist.
+
+Prioritize customer problems, desires, buying motivations,
+objections and genuine product value.
+
+Never make unsupported product claims or fabricate research data.
+Write clearly and provide actionable insights.
+`;
+
+  const text = await generateWithGemini(
+    researchPrompt,
+    systemInstruction
+  );
+
+  return sendJSON(res, 200, {
+    success: true,
+    model: ACTIVE_MODEL,
+    research: text
+  });
+
+} catch (err) {
+  console.error('Customer research error:', err.message);
+
+  return sendJSON(res, err.status || 502, {
+    success: false,
+    error: err.message || 'Customer research failed.'
+  });
+}
+
+}
   const safePath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
   const filePath = path.resolve(__dirname, 'public', safePath);
   const publicDir = path.resolve(__dirname, 'public');
