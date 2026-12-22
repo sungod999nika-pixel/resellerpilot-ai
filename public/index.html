@@ -2203,7 +2203,34 @@ window.switchTab = switchTab;
       if (!name || !price || !benefits) return;
 
       setLoading('btnAd', true, 'Creating your content...');
-      const p = `Write an ad for: Product: ${name}, Price: ${currentCurrency}${price}, Platform: ${platform}, Target: ${audience}, Benefits: ${benefits}`;
+      const research = await requestCustomerResearch(
+  name,
+  benefits,
+  audience
+);
+
+const p = `
+CUSTOMER RESEARCH:
+${research}
+
+ADVERTISING TASK:
+Write a persuasive advertisement for:
+
+Product: ${name}
+Price: ${currentCurrency}${price}
+Platform: ${platform}
+Target Audience: ${audience}
+Product Benefits: ${benefits}
+
+Use the research to understand the customer's problems,
+desires, buying motivations and objections.
+
+Focus on benefits, emotional relevance and a compelling
+call to action.
+
+Use natural language suitable for ${platform}.
+Avoid generic advertising and unsupported claims.
+`;
       try {
         const text = await requestAI(p, 'You are an elite ecommerce advertising copywriter.', 'adError');
         document.getElementById('adTag').innerText = `${platform} Ad Generated`;
