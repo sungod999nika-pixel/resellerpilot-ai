@@ -2202,8 +2202,8 @@ window.switchTab = switchTab;
       const benefits = document.getElementById('adBenefits').value.trim();
       if (!name || !price || !benefits) return;
 
-      try {
       setLoading('btnAd', true, 'Creating your content...');
+      try {
       const research = await requestCustomerResearch(
   name,
   benefits,
