@@ -2257,8 +2257,8 @@ Avoid generic advertising and unsupported claims.
       if (!title || !problem) return;
 
       setLoading('btnDesc', true, 'Creating your content...');
-      const p = `Write an ecommerce product description for: Product: ${title}, Niche: ${niche}, Tone: ${tone}, Problem Solved: ${problem}, Specs: ${specs}`;
       try {
+      const p = `Write an ecommerce product description for: Product: ${title}, Niche: ${niche}, Tone: ${tone}, Problem Solved: ${problem}, Specs: ${specs}`;
         const text = await requestAI(p, 'You are a conversion product description writer.', 'descError');
         document.getElementById('descOut').innerText = text;
         document.getElementById('descCard').classList.remove('hidden');
