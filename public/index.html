@@ -2596,24 +2596,43 @@ Make the strategy practical for an online reseller.
       }
     }
 async function requestCustomerResearch(product, details, audience) {
-  const res = await fetch('/api/research', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      product,
-      details,
-      audience,
-      country: 'Nigeria'
-    })
-  });
+  const controller = new AbortController();
 
-  const data = await res.json();
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, 60000);
 
-  if (!res.ok || !data.success || !data.research) {
-    throw new Error(data.error || 'Customer research failed.');
+  try {
+    const res = await fetch('/api/research', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        product,
+        details,
+        audience,
+        country: 'Nigeria'
+      }),
+      signal: controller.signal
+    });
+
+    const data = await res.json();
+
+    if (!res.ok || !data.success || !data.research) {
+      throw new Error(data.error || 'Customer research failed.');
+    }
+
+    return data.research;
+
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      throw new Error('Customer research timed out. Please try again.');
+    }
+
+    throw err;
+
+  } finally {
+    clearTimeout(timeoutId);
   }
-
-  return data.research;
 }
     // ==================================
 // SALES & ORDER MANAGER
