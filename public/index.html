@@ -2202,6 +2202,7 @@ window.switchTab = switchTab;
       const benefits = document.getElementById('adBenefits').value.trim();
       if (!name || !price || !benefits) return;
 
+      try {
       setLoading('btnAd', true, 'Creating your content...');
       const research = await requestCustomerResearch(
   name,
@@ -2231,7 +2232,6 @@ call to action.
 Use natural language suitable for ${platform}.
 Avoid generic advertising and unsupported claims.
 `;
-      try {
         const text = await requestAI(p, 'You are an elite ecommerce advertising copywriter.', 'adError');
         document.getElementById('adTag').innerText = `${platform} Ad Generated`;
         document.getElementById('adOut').innerText = text;
