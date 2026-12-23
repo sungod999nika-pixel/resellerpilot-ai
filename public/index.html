@@ -2324,7 +2324,39 @@ Finish with a natural call to action.
 
       setLoading('btnReply', true, 'Creating your content...');
       try {
-      const p = `Write a persuasive WhatsApp reply for: Scenario: ${currentScenario}, Product: ${prod}, Bonus/Perk: ${bonus}, Customer Message: "${msg}"`;
+      const research = await requestCustomerResearch(
+  prod,
+  `Offer or bonus: ${bonus}. Customer message: ${msg}`,
+  'Potential buyers'
+);
+
+const p = `
+CUSTOMER RESEARCH:
+${research}
+
+CUSTOMER CONVERSATION:
+
+Scenario: ${currentScenario}
+Product: ${prod}
+Bonus or Perk: ${bonus}
+Customer Message: "${msg}"
+
+YOUR TASK:
+Write a natural WhatsApp response as an experienced sales copywriter.
+
+First understand the customer's likely concern and buying objection.
+
+Then:
+- Acknowledge the customer's concern.
+- Respond with relevant product benefits.
+- Build trust without sounding desperate.
+- Avoid pressure or aggressive selling.
+- Keep the conversation natural and human.
+- Guide the customer towards the next step where appropriate.
+
+Do not invent discounts, guarantees or product features.
+Keep the reply concise and conversational.
+`;
         const text = await requestAI(p, 'You are a retail sales objection closer.', 'replyError');
         document.getElementById('replyTag').innerText = `Reply for: ${currentScenario.toUpperCase()}`;
         document.getElementById('replyOut').innerText = text;
