@@ -2258,7 +2258,36 @@ Avoid generic advertising and unsupported claims.
 
       setLoading('btnDesc', true, 'Creating your content...');
       try {
-      const p = `Write an ecommerce product description for: Product: ${title}, Niche: ${niche}, Tone: ${tone}, Problem Solved: ${problem}, Specs: ${specs}`;
+      const research = await requestCustomerResearch(
+  title,
+  `Problem solved: ${problem}. Product details: ${specs}`,
+  niche
+);
+
+const p = `
+CUSTOMER RESEARCH:
+${research}
+
+PRODUCT DESCRIPTION TASK:
+
+Product: ${title}
+Niche: ${niche}
+Preferred Tone: ${tone}
+Customer Problem: ${problem}
+Product Details: ${specs}
+
+Write a persuasive ecommerce product description.
+
+Connect the product's genuine features to benefits
+that matter to the target customer.
+
+Address relevant customer concerns naturally.
+Make the description clear, engaging and convincing.
+
+Use the research to guide your approach.
+Do not invent product features or make unsupported claims.
+Finish with a natural call to action.
+`;
         const text = await requestAI(p, 'You are a conversion product description writer.', 'descError');
         document.getElementById('descOut').innerText = text;
         document.getElementById('descCard').classList.remove('hidden');
