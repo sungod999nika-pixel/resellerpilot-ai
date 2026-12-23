@@ -2362,7 +2362,15 @@ Keep the reply concise and conversational.
         document.getElementById('replyOut').innerText = text;
         document.getElementById('replyCard').classList.remove('hidden');
         showToast('Reply script ready!');
-      } catch (e) {} finally { setLoading('btnReply', false); }
+      } catch (e) {
+  const box = document.getElementById('replyError');
+  if (box && !box.textContent) {
+    box.textContent = '⚠️ ' + (e.message || 'Reply generation failed.');
+    box.classList.remove('hidden');
+  }
+} finally {
+  setLoading('btnReply', false);
+      }
     }
 
     function calculateProfit(source) {
