@@ -2432,8 +2432,9 @@ Keep the reply concise and conversational.
       if (!prod) return;
 
       setLoading('btnSocial', true, 'Creating your content...');
-      const p = `Create a viral social media kit for: Product: ${prod}, Goal: ${goal}, Angle: ${angle}. Include 3 hooks, 1 carousel concept, 1 story poll, and 10 hashtags.`;
       try {
+      const p = `Create a viral social media kit for: Product: ${prod}, Goal: ${goal}, Angle: ${angle}. Include 3 hooks, 1 carousel concept, 1 story poll, and 10 hashtags.`;
+  
         const text = await requestAI(p, 'You are an ecommerce viral social media strategist.', 'socialError');
         document.getElementById('socialOut').innerText = text;
         document.getElementById('socialCard').classList.remove('hidden');
