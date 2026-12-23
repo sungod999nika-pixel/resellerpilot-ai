@@ -2433,13 +2433,59 @@ Keep the reply concise and conversational.
 
       setLoading('btnSocial', true, 'Creating your content...');
       try {
-      const p = `Create a viral social media kit for: Product: ${prod}, Goal: ${goal}, Angle: ${angle}. Include 3 hooks, 1 carousel concept, 1 story poll, and 10 hashtags.`;
-  
+      const research = await requestCustomerResearch(
+  prod,
+  `Marketing goal: ${goal}. Preferred marketing angle: ${angle}`,
+  'Potential social media buyers'
+);
+
+const p = `
+CUSTOMER RESEARCH:
+${research}
+
+SOCIAL MEDIA CONTENT STRATEGY:
+
+Product: ${prod}
+Marketing Goal: ${goal}
+Preferred Angle: ${angle}
+
+Create a professional social media content kit.
+
+Include:
+
+1. THREE SCROLL-STOPPING HOOKS
+Make each hook appeal to a real customer problem,
+desire or curiosity.
+
+2. ONE CAROUSEL CONCEPT
+Create a sequence of slides that educates,
+connects with the audience and presents the product naturally.
+
+3. ONE STORY POLL
+Use a question that encourages genuine audience engagement.
+
+4. TEN RELEVANT HASHTAGS
+Make them specific to the product and target audience.
+
+Focus on attracting potential buyers, building trust
+and encouraging meaningful engagement.
+
+Use natural language. Avoid fake urgency,
+unsupported claims and generic viral-content tricks.
+`;
         const text = await requestAI(p, 'You are an ecommerce viral social media strategist.', 'socialError');
         document.getElementById('socialOut').innerText = text;
         document.getElementById('socialCard').classList.remove('hidden');
         showToast('Social pack ready!');
-      } catch (e) {} finally { setLoading('btnSocial', false); }
+      } catch (e) {
+  const box = document.getElementById('socialError');
+  if (box && !box.textContent) {
+    box.textContent = '⚠️ ' + (e.message || 'Social media generation failed.');
+    box.classList.remove('hidden');
+  }
+} finally {
+  setLoading('btnSocial', false);
+}
     }
 
     async function handlePromo() {
