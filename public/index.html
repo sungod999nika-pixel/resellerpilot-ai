@@ -2292,7 +2292,15 @@ Finish with a natural call to action.
         document.getElementById('descOut').innerText = text;
         document.getElementById('descCard').classList.remove('hidden');
         showToast('Description ready!');
-      } catch (e) {} finally { setLoading('btnDesc', false); }
+      } catch (e) {
+  const box = document.getElementById('descError');
+  if (box && !box.textContent) {
+    box.textContent = '⚠️ ' + (e.message || 'Description generation failed.');
+    box.classList.remove('hidden');
+  }
+} finally {
+  setLoading('btnDesc', false);
+}
     }
 
     function setScen(scen) {
