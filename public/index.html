@@ -2497,13 +2497,64 @@ unsupported claims and generic viral-content tricks.
       if (!prod || !dealPrice) return;
 
       setLoading('btnPromo', true, 'Creating your content...');
-      const p = `Create a 3-phase promotional campaign plan for: Product: ${prod}, Format: ${type}, Normal Price: ${currentCurrency}${normalPrice}, Deal: ${currentCurrency}${dealPrice}, Bonus: ${perk}`;
       try {
+      const research = await requestCustomerResearch(
+  prod,
+  `Normal price: ${normalPrice}. Promotional price: ${dealPrice}. Promotion format: ${type}. Bonus: ${perk}`,
+  'Potential buyers'
+);
+
+const p = `
+CUSTOMER RESEARCH:
+${research}
+
+PROMOTIONAL CAMPAIGN STRATEGY:
+
+Product: ${prod}
+Promotion Format: ${type}
+Normal Price: ${currentCurrency}${normalPrice}
+Promotional Price: ${currentCurrency}${dealPrice}
+Bonus or Perk: ${perk}
+
+Create a strategic 3-phase promotional campaign.
+
+PHASE 1 — AWARENESS
+Build interest by highlighting a relevant customer
+problem, desire or need.
+
+PHASE 2 — CONSIDERATION
+Explain the genuine product benefits and address
+likely buying objections.
+
+PHASE 3 — CONVERSION
+Present the promotion clearly and encourage customers
+to take the next step.
+
+Also include:
+- Recommended marketing angle.
+- Suggested promotional messages.
+- Suitable calls to action.
+- Ways to create urgency honestly.
+
+IMPORTANT:
+Consider the difference between normal price and deal price.
+Do not invent discounts, product benefits or guarantees.
+Do not recommend promotions that could destroy profit margins.
+Make the strategy practical for an online reseller.
+`;
         const text = await requestAI(p, 'You are a retail promotion launch strategist.', 'promoError');
         document.getElementById('promoOut').innerText = text;
         document.getElementById('promoCard').classList.remove('hidden');
         showToast('Promo plan ready!');
-      } catch (e) {} finally { setLoading('btnPromo', false); }
+      } catch (e) {
+  const box = document.getElementById('promoError');
+  if (box && !box.textContent) {
+    box.textContent = '⚠️ ' + (e.message || 'Promotion planning failed.');
+    box.classList.remove('hidden');
+  }
+} finally {
+  setLoading('btnPromo', false);
+      }
     }
 
     async function checkHealth() {
