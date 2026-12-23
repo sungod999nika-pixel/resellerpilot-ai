@@ -2237,7 +2237,15 @@ Avoid generic advertising and unsupported claims.
         document.getElementById('adOut').innerText = text;
         document.getElementById('adCard').classList.remove('hidden');
         showToast('Ad ready!');
-      } catch (e) {} finally { setLoading('btnAd', false); }
+      } catch (e) {
+  const box = document.getElementById('adError');
+  if (box && !box.textContent) {
+    box.textContent = '⚠️ ' + (e.message || 'Ad generation failed.');
+    box.classList.remove('hidden');
+  }
+} finally {
+  setLoading('btnAd', false);
+}
     }
 
     async function handleDesc() {
