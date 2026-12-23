@@ -2323,8 +2323,8 @@ Finish with a natural call to action.
       if (!prod) return showToast('Please enter product name');
 
       setLoading('btnReply', true, 'Creating your content...');
-      const p = `Write a persuasive WhatsApp reply for: Scenario: ${currentScenario}, Product: ${prod}, Bonus/Perk: ${bonus}, Customer Message: "${msg}"`;
       try {
+      const p = `Write a persuasive WhatsApp reply for: Scenario: ${currentScenario}, Product: ${prod}, Bonus/Perk: ${bonus}, Customer Message: "${msg}"`;
         const text = await requestAI(p, 'You are a retail sales objection closer.', 'replyError');
         document.getElementById('replyTag').innerText = `Reply for: ${currentScenario.toUpperCase()}`;
         document.getElementById('replyOut').innerText = text;
