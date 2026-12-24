@@ -2065,6 +2065,11 @@ class="group text-left bg-white p-6 rounded-3xl border border-slate-200/80 shado
 console.log("Dashboard found:", !!document.getElementById('dashboardHome'));
 console.log("Dashboard classes:", document.getElementById('dashboardHome')?.className);
   if (target) target.classList.add('active');
+      alert(
+  'Classes: ' + target.className +
+  '\nDisplay: ' + getComputedStyle(target).display +
+  '\nParent: ' + target.parentElement.tagName
+);
 
   document.querySelectorAll('.tool-tab').forEach(b => {
     b.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
