@@ -2056,6 +2056,8 @@ class="group text-left bg-white p-6 rounded-3xl border border-slate-200/80 shado
 
   const dashboard = document.getElementById('dashboardHome');
   if (dashboard) dashboard.classList.remove('active');
+      console.log('Dashboard after hiding:', dashboard.className);
+console.log('Dashboard display:', getComputedStyle(dashboard).display);
 
   const target = document.getElementById(id);
       console.log("Clicked tab:", id);
