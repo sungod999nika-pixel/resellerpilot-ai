@@ -2050,6 +2050,8 @@ class="group text-left bg-white p-6 rounded-3xl border border-slate-200/80 shado
     let currentScenario = 'discount';
 
     function switchTab(id) {
+      alert('Navigation function is working: ' + id);
+      
   document.querySelectorAll('.tab-content').forEach(e => {
     e.classList.remove('active');
   });
