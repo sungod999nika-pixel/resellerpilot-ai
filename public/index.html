@@ -2070,7 +2070,12 @@ console.log("Dashboard classes:", document.getElementById('dashboardHome')?.clas
   '\nDisplay: ' + getComputedStyle(target).display +
   '\nParent: ' + target.parentElement.tagName
 );
-
+alert(
+  'Main display: ' + getComputedStyle(target.parentElement).display +
+  '\nMain visibility: ' + getComputedStyle(target.parentElement).visibility +
+  '\nMain height: ' + target.parentElement.offsetHeight +
+  '\nTool height: ' + target.offsetHeight
+);
   document.querySelectorAll('.tool-tab').forEach(b => {
     b.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
     b.classList.add('bg-slate-100', 'text-slate-600');
