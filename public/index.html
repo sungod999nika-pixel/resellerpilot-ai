@@ -2081,7 +2081,8 @@ document.querySelectorAll('#desktopSidebar .rp-sidebar-link').forEach(button => 
 
   button.classList.toggle('active', isActive);
 });
-   window.scrollTo(0, 0);
+   document.documentElement.scrollTop = 0;
+document.body.scrollTop = 0;
 }
 
 window.switchTab = switchTab;
