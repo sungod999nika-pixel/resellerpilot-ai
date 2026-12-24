@@ -2096,6 +2096,7 @@ document.querySelectorAll('#desktopSidebar .rp-sidebar-link').forEach(button => 
   button.classList.toggle('active', isActive);
 });
   window.scrollTo({ top: 0, behavior: 'smooth' });
+   target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 window.switchTab = switchTab;
