@@ -2170,58 +2170,121 @@ window.switchTab = switchTab;
 }
 
     async function handleAd() {
-      const name = document.getElementById('adName').value.trim();
-      const price = document.getElementById('adPrice').value.trim();
-      const platform = document.getElementById('adPlatform').value;
-      const audience = document.getElementById('adAudience').value.trim() || 'General buyers';
-      const benefits = document.getElementById('adBenefits').value.trim();
-      if (!name || !price || !benefits) return;
+  const name = document.getElementById('adName').value.trim();
+  const price = document.getElementById('adPrice').value.trim();
+  const platform = document.getElementById('adPlatform').value;
+  const audience = document.getElementById('adAudience').value.trim() || 'General buyers';
+  const benefits = document.getElementById('adBenefits').value.trim();
 
-      setLoading('btnAd', true, 'Creating your content...');
-      try {
-      const research = await requestCustomerResearch(
-  name,
-  benefits,
-  audience
-);
+  if (!name || !price || !benefits) return;
 
-const p = `
+  setLoading('btnAd', true, 'Researching customers and creating your ad...');
+
+  try {
+    const research = await requestCustomerResearch(
+      name,
+      benefits,
+      audience
+    );
+
+    const p = `
 CUSTOMER RESEARCH:
 ${research}
 
-ADVERTISING TASK:
-Write a persuasive advertisement for:
+ADVERTISING ASSIGNMENT:
 
 Product: ${name}
-Price: ${currentCurrency}${price}
+Selling Price: ${currentCurrency}${price}
 Platform: ${platform}
 Target Audience: ${audience}
-Product Benefits: ${benefits}
 
-Use the research to understand the customer's problems,
-desires, buying motivations and objections.
+CONFIRMED PRODUCT INFORMATION:
+${benefits}
 
-Focus on benefits, emotional relevance and a compelling
-call to action.
+YOUR ROLE:
+Act as a senior ecommerce advertising copywriter
+with strong knowledge of customer psychology,
+consumer buying behaviour and conversion strategy.
 
-Use natural language suitable for ${platform}.
-Avoid generic advertising and unsupported claims.
+YOUR OBJECTIVES:
+
+1. Understand what makes the target audience interested
+   in this type of product.
+
+2. Identify the most relevant customer problem,
+   desire or buying motivation from the research.
+
+3. Connect the confirmed product benefits to what
+   customers actually care about.
+
+4. Create persuasive advertising that attracts attention,
+   builds trust and encourages genuine buying interest.
+
+STRICT ACCURACY RULES:
+
+- Treat the confirmed product information as your
+  ONLY source of product facts.
+- Never invent product features, materials, specifications,
+  performance claims or benefits.
+- Never assume free delivery, nationwide delivery,
+  available stock, limited colours or special offers.
+- Never invent customer reviews, testimonials or guarantees.
+- Do not describe assumptions from the research as
+  confirmed product facts.
+- If information is missing, leave it out.
+- Do not create fake scarcity or false urgency.
+- Show the supplied selling price accurately.
+
+WRITING REQUIREMENTS:
+
+Create an advertisement suitable for ${platform}.
+
+Include:
+
+1. A strong attention-grabbing headline.
+2. A relatable opening that connects with the audience.
+3. Persuasive body copy focused on genuine benefits.
+4. A clear explanation of why the product may appeal
+   to the target customer.
+5. A natural and convincing call to action.
+
+STYLE:
+
+- Natural, engaging and conversational.
+- Persuasive without sounding desperate.
+- Use language that Nigerian customers can relate to.
+- Avoid robotic phrases and generic marketing clichés.
+- Use emojis only where appropriate for the platform.
+- Keep the advertisement easy to read.
+
+Return the finished advertisement in a clean,
+ready-to-publish format.
 `;
-        const text = await requestAI(p, 'You are an elite ecommerce advertising copywriter.', 'adError');
-        document.getElementById('adTag').innerText = `${platform} Ad Generated`;
-        document.getElementById('adOut').innerText = text;
-        document.getElementById('adCard').classList.remove('hidden');
-        showToast('Ad ready!');
-      } catch (e) {
-  const box = document.getElementById('adError');
-  if (box && !box.textContent) {
-    box.textContent = '⚠️ ' + (e.message || 'Ad generation failed.');
-    box.classList.remove('hidden');
-  }
-} finally {
-  setLoading('btnAd', false);
-}
+
+    const text = await requestAI(
+      p,
+      'You are an elite ecommerce advertising copywriter. Accuracy, customer psychology and persuasive clarity are your priorities.',
+      'adError'
+    );
+
+    document.getElementById('adTag').innerText = `${platform} Ad Generated`;
+    document.getElementById('adOut').innerText = text;
+    document.getElementById('adCard').classList.remove('hidden');
+
+    showToast('Ad ready!');
+
+  } catch (e) {
+    const box = document.getElementById('adError');
+
+    if (box && !box.textContent) {
+      box.textContent = '⚠️ ' + (e.message || 'Ad generation failed.');
+      box.classList.remove('hidden');
     }
+
+  } finally {
+    setLoading('btnAd', false);
+  }
+}
 
     async function handleDesc() {
       const title = document.getElementById('descTitle').value.trim();
