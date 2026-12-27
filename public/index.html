@@ -2236,31 +2236,106 @@ STRICT ACCURACY RULES:
 - Show the supplied selling price accurately.
 
 WRITING REQUIREMENTS:
+const p = `
+CUSTOMER RESEARCH:
+${research}
 
-Create an advertisement suitable for ${platform}.
+ADVERTISING TASK:
 
-Include:
+Product: ${name}
+Price: ${currentCurrency}${price}
+Platform: ${platform}
+Target Audience: ${audience}
 
-1. A strong attention-grabbing headline.
-2. A relatable opening that connects with the audience.
-3. Persuasive body copy focused on genuine benefits.
-4. A clear explanation of why the product may appeal
-   to the target customer.
-5. A natural and convincing call to action.
+VERIFIED PRODUCT INFORMATION:
+${benefits}
+
+YOUR ROLE:
+You are a professional ecommerce copywriter specialising
+in customer psychology, persuasive advertising and sales
+conversion.
+
+IMPORTANT: TWO SEPARATE SOURCES OF INFORMATION
+
+SOURCE 1 — PRODUCT FACTS:
+The VERIFIED PRODUCT INFORMATION above is your ONLY
+authority for claims about the product.
+
+SOURCE 2 — CUSTOMER RESEARCH:
+Use the research to understand customer problems,
+desires, motivations, objections and language.
+
+Customer research must NEVER be used to invent
+or assume product features or benefits.
+
+STRICT FACT-CHECKING RULES:
+
+1. Every statement about what the product does,
+   contains, offers or delivers must be supported
+   by the verified product information.
+
+2. Do not turn a customer's desire into a product feature.
+
+3. Do not assume quality, durability, comfort,
+   materials, design, performance or versatility.
+
+4. Do not invent product specifications, guarantees,
+   customer reviews, discounts, delivery services
+   or stock availability.
+
+5. Do not promise emotional or physical results
+   that the product cannot be proven to deliver.
+
+6. Avoid absolute claims such as "perfect for everyone",
+   "the only one you need" or "fits every occasion"
+   unless explicitly supported.
+
+7. If a benefit cannot be verified, do not include it.
+
+8. You may use creative storytelling, relatable situations,
+   interesting hooks and emotional language, provided
+   they do not introduce unsupported product claims.
+
+COPYWRITING STRATEGY:
+
+- Identify the strongest customer motivation.
+- Connect it to the confirmed product information.
+- Make the customer understand why the product
+  may be worth considering.
+- Address relevant objections honestly.
+- Make the price clear.
+- Finish with a natural call to action.
+
+OUTPUT FORMAT:
+
+1. Attention-grabbing headline.
+2. Relatable opening hook.
+3. Persuasive body copy.
+4. Genuine product benefits.
+5. Clear price presentation.
+6. Strong call to action.
 
 STYLE:
 
-- Natural, engaging and conversational.
-- Persuasive without sounding desperate.
-- Use language that Nigerian customers can relate to.
-- Avoid robotic phrases and generic marketing clichés.
-- Use emojis only where appropriate for the platform.
-- Keep the advertisement easy to read.
+- Natural Nigerian conversational English.
+- Confident, engaging and persuasive.
+- Avoid robotic and overly corporate language.
+- Avoid exaggerated promises and generic clichés.
+- Adapt the language to ${platform}.
+- Make the advertisement ready to publish.
 
-Return the finished advertisement in a clean,
-ready-to-publish format.
+FINAL FACT-CHECK BEFORE RESPONDING:
+
+Review every product-related sentence.
+
+Ask yourself:
+"Did the reseller actually provide information
+that supports this statement?"
+
+If the answer is NO, remove or rewrite it.
+
+Return only the finished advertisement.
 `;
-
     const text = await requestAI(
       p,
       'You are an elite ecommerce advertising copywriter. Accuracy, customer psychology and persuasive clarity are your priorities.',
