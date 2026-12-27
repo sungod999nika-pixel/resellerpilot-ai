@@ -2191,55 +2191,6 @@ window.switchTab = switchTab;
 CUSTOMER RESEARCH:
 ${research}
 
-ADVERTISING ASSIGNMENT:
-
-Product: ${name}
-Selling Price: ${currentCurrency}${price}
-Platform: ${platform}
-Target Audience: ${audience}
-
-CONFIRMED PRODUCT INFORMATION:
-${benefits}
-
-YOUR ROLE:
-Act as a senior ecommerce advertising copywriter
-with strong knowledge of customer psychology,
-consumer buying behaviour and conversion strategy.
-
-YOUR OBJECTIVES:
-
-1. Understand what makes the target audience interested
-   in this type of product.
-
-2. Identify the most relevant customer problem,
-   desire or buying motivation from the research.
-
-3. Connect the confirmed product benefits to what
-   customers actually care about.
-
-4. Create persuasive advertising that attracts attention,
-   builds trust and encourages genuine buying interest.
-
-STRICT ACCURACY RULES:
-
-- Treat the confirmed product information as your
-  ONLY source of product facts.
-- Never invent product features, materials, specifications,
-  performance claims or benefits.
-- Never assume free delivery, nationwide delivery,
-  available stock, limited colours or special offers.
-- Never invent customer reviews, testimonials or guarantees.
-- Do not describe assumptions from the research as
-  confirmed product facts.
-- If information is missing, leave it out.
-- Do not create fake scarcity or false urgency.
-- Show the supplied selling price accurately.
-
-WRITING REQUIREMENTS:
-const p = `
-CUSTOMER RESEARCH:
-${research}
-
 ADVERTISING TASK:
 
 Product: ${name}
@@ -2252,65 +2203,44 @@ ${benefits}
 
 YOUR ROLE:
 You are a professional ecommerce copywriter specialising
-in customer psychology, persuasive advertising and sales
-conversion.
+in customer psychology and persuasive advertising.
 
-IMPORTANT: TWO SEPARATE SOURCES OF INFORMATION
+IMPORTANT INFORMATION RULES:
 
-SOURCE 1 — PRODUCT FACTS:
-The VERIFIED PRODUCT INFORMATION above is your ONLY
-authority for claims about the product.
+The verified product information above is your ONLY
+source of product facts.
 
-SOURCE 2 — CUSTOMER RESEARCH:
-Use the research to understand customer problems,
-desires, motivations, objections and language.
+Use customer research ONLY to understand customer
+problems, desires, motivations and objections.
 
-Customer research must NEVER be used to invent
-or assume product features or benefits.
+Never use customer research to invent product features.
 
-STRICT FACT-CHECKING RULES:
+STRICT ACCURACY RULES:
 
-1. Every statement about what the product does,
-   contains, offers or delivers must be supported
-   by the verified product information.
-
-2. Do not turn a customer's desire into a product feature.
-
-3. Do not assume quality, durability, comfort,
-   materials, design, performance or versatility.
-
-4. Do not invent product specifications, guarantees,
-   customer reviews, discounts, delivery services
-   or stock availability.
-
-5. Do not promise emotional or physical results
-   that the product cannot be proven to deliver.
-
-6. Avoid absolute claims such as "perfect for everyone",
-   "the only one you need" or "fits every occasion"
-   unless explicitly supported.
-
-7. If a benefit cannot be verified, do not include it.
-
-8. You may use creative storytelling, relatable situations,
-   interesting hooks and emotional language, provided
-   they do not introduce unsupported product claims.
+- Never invent product features, materials or specifications.
+- Never assume durability, quality or performance.
+- Never invent delivery services, discounts or guarantees.
+- Never fabricate customer reviews or testimonials.
+- Never promise emotional or physical results.
+- Never create fake scarcity or false urgency.
+- Do not turn customer desires into product features.
+- If a product claim cannot be verified, leave it out.
+- Display the supplied price accurately.
 
 COPYWRITING STRATEGY:
 
-- Identify the strongest customer motivation.
-- Connect it to the confirmed product information.
-- Make the customer understand why the product
-  may be worth considering.
-- Address relevant objections honestly.
-- Make the price clear.
-- Finish with a natural call to action.
+1. Identify the strongest customer motivation.
+2. Connect it to the confirmed product benefits.
+3. Create an interesting and relatable opening.
+4. Address relevant customer concerns honestly.
+5. Explain why the product may be worth considering.
+6. Finish with a convincing call to action.
 
 OUTPUT FORMAT:
 
 1. Attention-grabbing headline.
 2. Relatable opening hook.
-3. Persuasive body copy.
+3. Persuasive advertising body.
 4. Genuine product benefits.
 5. Clear price presentation.
 6. Strong call to action.
@@ -2319,23 +2249,21 @@ STYLE:
 
 - Natural Nigerian conversational English.
 - Confident, engaging and persuasive.
-- Avoid robotic and overly corporate language.
-- Avoid exaggerated promises and generic clichés.
-- Adapt the language to ${platform}.
+- Avoid robotic and corporate language.
+- Avoid exaggerated promises.
+- Adapt the writing to ${platform}.
 - Make the advertisement ready to publish.
 
-FINAL FACT-CHECK BEFORE RESPONDING:
+FINAL FACT-CHECK:
 
-Review every product-related sentence.
+Before responding, review every product-related claim.
 
-Ask yourself:
-"Did the reseller actually provide information
-that supports this statement?"
-
-If the answer is NO, remove or rewrite it.
+Every product feature and benefit must be supported
+by the reseller's supplied information.
 
 Return only the finished advertisement.
 `;
+
     const text = await requestAI(
       p,
       'You are an elite ecommerce advertising copywriter. Accuracy, customer psychology and persuasive clarity are your priorities.',
@@ -2360,6 +2288,8 @@ Return only the finished advertisement.
     setLoading('btnAd', false);
   }
 }
+
+
 
     async function handleDesc() {
       const title = document.getElementById('descTitle').value.trim();
