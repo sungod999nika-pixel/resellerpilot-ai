@@ -2062,6 +2062,11 @@ class="group text-left bg-white p-6 rounded-3xl border border-slate-200/80 shado
 console.log("Dashboard found:", !!document.getElementById('dashboardHome'));
 console.log("Dashboard classes:", document.getElementById('dashboardHome')?.className);
   if (target) target.classList.add('active');
+      alert(
+  'Tool top: ' + Math.round(target.getBoundingClientRect().top) +
+  '\nMain top: ' + Math.round(target.parentElement.getBoundingClientRect().top) +
+  '\nPage scroll: ' + Math.round(window.scrollY)
+);
   document.querySelectorAll('.tool-tab').forEach(b => {
     b.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
     b.classList.add('bg-slate-100', 'text-slate-600');
