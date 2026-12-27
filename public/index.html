@@ -2064,12 +2064,12 @@ console.log("Dashboard classes:", document.getElementById('dashboardHome')?.clas
   if (target) target.classList.add('active');
       alert(
   Array.from(target.parentElement.children)
-    .slice(0, 8)
+    .filter(el => !el.id)
     .map(el =>
-      (el.id || el.tagName) + ': ' +
-      Math.round(el.getBoundingClientRect().height) + 'px'
+      el.className + '\n' +
+      el.textContent.trim().slice(0, 80)
     )
-    .join('\n')
+    .join('\n\n')
 );
   document.querySelectorAll('.tool-tab').forEach(b => {
     b.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
