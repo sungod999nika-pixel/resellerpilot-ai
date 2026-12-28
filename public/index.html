@@ -2523,6 +2523,61 @@ Return only the finished advertisement.
       'You are an elite ecommerce advertising copywriter. Accuracy, customer psychology and persuasive clarity are your priorities.',
       'adError'
     );
+    // ADVERTISEMENT FACT-CHECKING ENGINE
+
+const factCheckPrompt = `
+You are a strict ecommerce advertising fact-checker.
+
+YOUR TASK:
+
+Review the advertisement below and correct every
+unsupported product or business claim.
+
+CONFIRMED PRODUCT INFORMATION:
+${benefits}
+
+PRODUCT:
+${name}
+
+PRICE:
+${currentCurrency}${price}
+
+ORIGINAL ADVERTISEMENT:
+${text}
+
+STRICT RULES:
+
+1. Only confirmed product information can be presented
+   as factual product claims.
+
+2. Customer desires and research insights are not
+   proof of product features.
+
+3. Remove unsupported claims about comfort, durability,
+   materials, breathability, performance, quality,
+   safety or product specifications.
+
+4. Do not invent delivery promises, discounts,
+   stock availability, guarantees or seller policies.
+
+5. Preserve confirmed product features, price,
+   colour options and other supplied details.
+
+6. Preserve the original advertisement's natural tone,
+   storytelling and persuasive structure wherever possible.
+
+7. Do not make the advertisement unnecessarily shorter.
+
+8. Do not introduce new claims while correcting it.
+
+Return ONLY the corrected advertisement.
+`;
+
+text = await requestAI(
+  factCheckPrompt,
+  'You are a meticulous ecommerce advertising compliance editor. Never allow unsupported product or business claims.',
+  'adError'
+);
     // ADVERTISEMENT OUTPUT QUALITY CHECK
 
 if (typeof text !== 'string' || !text.trim()) {
