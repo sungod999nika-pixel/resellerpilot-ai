@@ -1582,7 +1582,30 @@ class="group text-left bg-white p-6 rounded-3xl border border-slate-200/80 shado
         </form>
       </div>
       <div id="adCard" class="hidden bg-white rounded-2xl p-5 border border-blue-200 shadow-sm space-y-2">
-        <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase text-blue-800" id="adTag">Generated Ad</span><button onclick="copyText('adOut')" class="text-xs font-semibold px-2.5 py-1 bg-blue-50 text-blue-700 rounded-lg">Copy</button></div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+  <span class="text-xs font-bold uppercase text-blue-800" id="adTag">
+    Generated Ad
+  </span>
+
+  <div class="flex gap-2">
+    <button
+      type="button"
+      onclick="copyText('adOut')"
+      class="text-xs font-semibold px-3 py-2 bg-blue-50 text-blue-700 rounded-lg"
+    >
+      Copy
+    </button>
+
+    <button
+      type="button"
+      id="btnAdRegenerate"
+      onclick="handleAd()"
+      class="text-xs font-semibold px-3 py-2 bg-emerald-50 text-emerald-700 rounded-lg"
+    >
+      Regenerate
+    </button>
+  </div>
+        </div>
         <div id="adOut" class="text-sm whitespace-pre-wrap bg-slate-50 p-3 rounded-lg border border-slate-200 font-mono"></div>
       </div>
     </section>
