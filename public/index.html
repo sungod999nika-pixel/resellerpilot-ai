@@ -2421,6 +2421,25 @@ Return only the finished advertisement.
       'You are an elite ecommerce advertising copywriter. Accuracy, customer psychology and persuasive clarity are your priorities.',
       'adError'
     );
+    // ADVERTISEMENT OUTPUT QUALITY CHECK
+
+if (typeof text !== 'string' || !text.trim()) {
+  throw new Error(
+    'The AI returned an empty advertisement. Please try again.'
+  );
+}
+
+if (text.trim().length < 40) {
+  throw new Error(
+    'The generated advertisement is too short. Please regenerate.'
+  );
+}
+
+if (text.length > 12000) {
+  throw new Error(
+    'The generated advertisement is unusually long. Please regenerate.'
+  );
+}
 
     document.getElementById('adTag').innerText = `${platform} Ad Generated`;
     document.getElementById('adOut').innerText = text;
