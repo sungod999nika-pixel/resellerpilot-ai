@@ -2261,7 +2261,40 @@ window.switchTab = switchTab;
       benefits,
       audience
     );
+// PLATFORM-SPECIFIC ADVERTISING STRATEGY
 
+const platformStrategies = {
+  WhatsApp: `
+    Write conversational, direct advertising copy.
+    Make it feel like a natural message shared with
+    potential buyers. Build interest without sounding pushy.
+    Keep paragraphs short and include a clear CTA.
+  `,
+
+  Instagram: `
+    Write engaging, visually appealing advertising copy.
+    Use an attention-grabbing opening hook.
+    Make the product desirable through relatable storytelling.
+    Keep the copy easy to scan and suitable for an Instagram caption.
+  `,
+
+  Facebook: `
+    Write persuasive and informative advertising copy.
+    Connect customer problems with relevant confirmed
+    product benefits. Use relatable storytelling and
+    a convincing but natural CTA.
+  `,
+
+  TikTok: `
+    Write energetic, natural advertising copy.
+    Start with a strong attention-grabbing hook.
+    Use conversational language suitable for short-form video.
+    Make the copy sound natural when spoken aloud.
+  `
+};
+
+const platformGuidance =
+  platformStrategies[platform] || platformStrategies.WhatsApp;
 const p = `
 CUSTOMER RESEARCH:
 ${research}
@@ -2272,6 +2305,8 @@ Product: ${name}
 Price: ${currentCurrency}${price}
 Platform: ${platform}
 Target Audience: ${audience}
+PLATFORM-SPECIFIC STRATEGY:
+${platformGuidance}
 
 CONFIRMED PRODUCT INFORMATION:
 ${benefits}
