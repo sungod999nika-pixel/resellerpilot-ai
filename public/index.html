@@ -2106,16 +2106,28 @@ window.switchTab = switchTab;
     }
 
     function setLoading(btnId, isLoading, text) {
-      const b = document.getElementById(btnId);
-      if (!b) return;
-      b.disabled = isLoading;
-      if (isLoading) {
-        b.dataset.orig = b.innerHTML;
-        b.innerHTML = '<span class="inline-block animate-spin mr-1">⏳</span> ' + text;
-      } else if (b.dataset.orig) {
-        b.innerHTML = b.dataset.orig;
-      }
+  const b = document.getElementById(btnId);
+  if (!b) return;
+
+  if (isLoading) {
+    if (b.disabled) return;
+
+    b.dataset.orig = b.innerHTML;
+    b.disabled = true;
+
+    b.innerHTML =
+      '<span class="inline-block animate-spin mr-1">⏳</span> ' +
+      text;
+
+  } else {
+    b.disabled = false;
+
+    if (b.dataset.orig) {
+      b.innerHTML = b.dataset.orig;
+      delete b.dataset.orig;
     }
+  }
+}
 
     async function requestAI(prompt, systemInstruction, errorBoxId) {
   const errBox = errorBoxId ? document.getElementById(errorBoxId) : null;
