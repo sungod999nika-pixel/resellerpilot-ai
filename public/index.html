@@ -2518,7 +2518,7 @@ Remove anything that fails these checks.
 Return only the finished advertisement.
 `;
 
-    const text = await requestAI(
+    let text = await requestAI(
       p,
       'You are an elite ecommerce advertising copywriter. Accuracy, customer psychology and persuasive clarity are your priorities.',
       'adError'
