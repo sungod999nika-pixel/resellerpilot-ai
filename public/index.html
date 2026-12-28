@@ -2220,7 +2220,7 @@ window.switchTab = switchTab;
   }
 }
 
-    async function handleAd() {
+    async function handleAd(triggerButtonId = 'btnAd') {
   const name = document.getElementById('adName').value.trim();
   const price = document.getElementById('adPrice').value.trim();
   const platform = document.getElementById('adPlatform').value;
@@ -2228,7 +2228,7 @@ window.switchTab = switchTab;
   const benefits = document.getElementById('adBenefits').value.trim();
 
     // PREVENT DUPLICATE REQUESTS
-  const generateButton = document.getElementById('btnAd');
+  const generateButton = document.getElementById(triggerButtonId);
 
   if (generateButton.disabled) return;
 
