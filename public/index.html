@@ -2273,10 +2273,10 @@ window.switchTab = switchTab;
 
   // START GENERATION
   setLoading(
-    'btnAd',
-    true,
-    'Researching customers and creating your ad...'
-  );
+  triggerButtonId,
+  true,
+  'Researching customers and creating your ad...'
+);
 
   try {
     const research = await requestCustomerResearch(
@@ -2478,8 +2478,8 @@ if (text.length > 12000) {
       box.classList.remove('hidden');
     }
 
-  } finally {
-    setLoading('btnAd', false);
+  finally {
+  setLoading(triggerButtonId, false);
   }
 }
 
