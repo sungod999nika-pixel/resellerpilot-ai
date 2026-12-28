@@ -2204,9 +2204,56 @@ window.switchTab = switchTab;
   const audience = document.getElementById('adAudience').value.trim() || 'General buyers';
   const benefits = document.getElementById('adBenefits').value.trim();
 
-  if (!name || !price || !benefits) return;
+    // PREVENT DUPLICATE REQUESTS
+  const generateButton = document.getElementById('btnAd');
 
-  setLoading('btnAd', true, 'Researching customers and creating your ad...');
+  if (generateButton.disabled) return;
+
+  // CLEAR PREVIOUS ERRORS
+  const errorBox = document.getElementById('adError');
+
+  errorBox.textContent = '';
+  errorBox.classList.add('hidden');
+
+  // INPUT VALIDATION
+  const numericPrice = Number(price);
+
+  let validationError = '';
+
+  if (!name) {
+    validationError = 'Please enter the product name.';
+  } 
+  else if (name.length > 300) {
+    validationError = 'Product name is too long.';
+  }
+  else if (!price || !Number.isFinite(numericPrice) || numericPrice <= 0) {
+    validationError = 'Please enter a valid price greater than zero.';
+  }
+  else if (!benefits) {
+    validationError = 'Please provide the confirmed product benefits.';
+  }
+  else if (benefits.length > 3000) {
+    validationError = 'Product information is too long. Please shorten it.';
+  }
+  else if (audience.length > 500) {
+    validationError = 'Target audience information is too long.';
+  }
+
+  if (validationError) {
+    errorBox.textContent = '⚠️ ' + validationError;
+    errorBox.classList.remove('hidden');
+    return;
+  }
+
+  // HIDE PREVIOUS RESULT
+  document.getElementById('adCard').classList.add('hidden');
+
+  // START GENERATION
+  setLoading(
+    'btnAd',
+    true,
+    'Researching customers and creating your ad...'
+  );
 
   try {
     const research = await requestCustomerResearch(
