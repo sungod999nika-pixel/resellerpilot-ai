@@ -2133,9 +2133,12 @@ window.switchTab = switchTab;
   if (!b) return;
 
   if (isLoading) {
-    if (b.disabled) return;
+    if (b.dataset.loading === 'true') return;
 
     b.dataset.orig = b.innerHTML;
+    b.dataset.wasDisabled = String(b.disabled);
+    b.dataset.loading = 'true';
+
     b.disabled = true;
 
     b.innerHTML =
@@ -2143,14 +2146,17 @@ window.switchTab = switchTab;
       text;
 
   } else {
-    b.disabled = false;
+    if (b.dataset.loading !== 'true') return;
 
-    if (b.dataset.orig) {
-      b.innerHTML = b.dataset.orig;
-      delete b.dataset.orig;
-    }
+    b.innerHTML = b.dataset.orig || b.innerHTML;
+    b.disabled = b.dataset.wasDisabled === 'true';
+
+    delete b.dataset.orig;
+    delete b.dataset.wasDisabled;
+    delete b.dataset.loading;
   }
 }
+  }
 
     async function requestAI(prompt, systemInstruction, errorBoxId) {
   const errBox = errorBoxId ? document.getElementById(errorBoxId) : null;
