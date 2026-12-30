@@ -2156,7 +2156,7 @@ window.switchTab = switchTab;
     delete b.dataset.loading;
   }
 }
-  }
+  
 
     async function requestAI(prompt, systemInstruction, errorBoxId) {
   const errBox = errorBoxId ? document.getElementById(errorBoxId) : null;
@@ -2291,6 +2291,69 @@ const formattedPrice =
     validationError = 'Please provide the confirmed product benefits.';
   }
   else if (benefits.length > 3000) {
+async function handleAd(triggerButtonId = 'btnAd') {
+
+  const nameInput = document.getElementById('adName');
+  const priceInput = document.getElementById('adPrice');
+  const platformInput = document.getElementById('adPlatform');
+  const audienceInput = document.getElementById('adAudience');
+  const benefitsInput = document.getElementById('adBenefits');
+
+  const errorBox = document.getElementById('adError');
+  const adCard = document.getElementById('adCard');
+
+  if (
+    !nameInput ||
+    !priceInput ||
+    !platformInput ||
+    !audienceInput ||
+    !benefitsInput ||
+    !errorBox ||
+    !adCard
+  ) {
+    console.error('Ad Generator is missing a required HTML element.');
+    return;
+  }
+
+  const name = nameInput.value.trim();
+  const price = priceInput.value.trim();
+  const platform = platformInput.value;
+  const audience = audienceInput.value.trim() || 'General buyers';
+  const benefits = benefitsInput.value.trim();
+
+  // PREVENT DUPLICATE REQUESTS
+  const generateButton = document.getElementById(triggerButtonId);
+  const mainAdButton = document.getElementById('btnAd');
+  const regenerateAdButton = document.getElementById('btnAdRegenerate');
+
+  if (
+    !generateButton ||
+    mainAdButton?.disabled ||
+    regenerateAdButton?.disabled
+  ) return;
+
+  // CLEAR PREVIOUS ERRORS
+  errorBox.textContent = '';
+  errorBox.classList.add('hidden');
+
+  // INPUT VALIDATION
+  const numericPrice = Number(price);
+
+  let validationError = '';
+
+  if (!name) {
+    validationError = 'Please enter the product name.';
+  }
+  else if (name.length > 300) {
+    validationError = 'Product name is too long.';
+  }
+  else if (!price || !Number.isFinite(numericPrice) || numericPrice <= 0) {
+    validationError = 'Please enter a valid price greater than zero.';
+  }
+  else if (!benefits) {
+    validationError = 'Please provide the confirmed product benefits.';
+  }
+  else if (benefits.length > 3000) {
     validationError = 'Product information is too long. Please shorten it.';
   }
   else if (audience.length > 500) {
@@ -2303,13 +2366,15 @@ const formattedPrice =
     return;
   }
 
+  const formattedPrice =
+    `${currentCurrency}${numericPrice.toLocaleString('en-NG')}`;
+
   // HIDE PREVIOUS RESULT
-  document.getElementById('adCard').classList.add('hidden');
+  adCard.classList.add('hidden');
 
   // START GENERATION
-setLoading('btnAd', true, 'Researching customers and creating your ad...');
-setLoading('btnAdRegenerate', true, 'Regenerating advertisement...');
-);
+  setLoading('btnAd', true, 'Researching customers and creating your ad...');
+  setLoading('btnAdRegenerate', true, 'Regenerating advertisement...');
 
   try {
     const research = await requestCustomerResearch(
