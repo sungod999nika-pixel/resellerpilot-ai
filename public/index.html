@@ -2589,8 +2589,36 @@ ${benefits}
 PRODUCT:
 ${name}
 
-PRICE:
-${currentCurrency}${price}
+PRICE (DISPLAY EXACTLY AS SHOWN):
+${currentCurrency}${Number(price).toLocaleString('en-NG')}
+
+SELECTED PLATFORM:
+${platform}
+
+PLATFORM-SPECIFIC CTA RULES:
+
+WhatsApp:
+Ask the customer to reply or send a WhatsApp message.
+
+Instagram:
+Use a clear Instagram DM call to action.
+
+Facebook:
+Use a clear Facebook Messenger call to action.
+
+TikTok:
+Use a natural TikTok call to action directing viewers
+to the seller's confirmed ordering channel.
+
+IMPORTANT:
+- Never mention a different platform's ordering channel.
+- Never invent phone numbers, links or contact details.
+- Never claim stock is available or reserved.
+- Use "place your order" rather than promising
+  that a product is secured.
+- Preserve the exact displayed price, including
+  currency symbol and comma separators.
+- Never change the numerical price.
 
 ORIGINAL ADVERTISEMENT:
 ${text}
