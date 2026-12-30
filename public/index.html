@@ -2230,7 +2230,14 @@ window.switchTab = switchTab;
     // PREVENT DUPLICATE REQUESTS
   const generateButton = document.getElementById(triggerButtonId);
 
-  if (generateButton.disabled) return;
+  const mainAdButton = document.getElementById('btnAd');
+const regenerateAdButton = document.getElementById('btnAdRegenerate');
+
+if (
+  !generateButton ||
+  mainAdButton?.disabled ||
+  regenerateAdButton?.disabled
+) return;
 
   // CLEAR PREVIOUS ERRORS
   const errorBox = document.getElementById('adError');
