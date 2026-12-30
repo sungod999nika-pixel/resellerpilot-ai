@@ -2301,10 +2301,8 @@ const formattedPrice =
   document.getElementById('adCard').classList.add('hidden');
 
   // START GENERATION
-  setLoading(
-  triggerButtonId,
-  true,
-  'Researching customers and creating your ad...'
+setLoading('btnAd', true, 'Researching customers and creating your ad...');
+setLoading('btnAdRegenerate', true, 'Regenerating advertisement...');
 );
 
   try {
@@ -2803,7 +2801,8 @@ if (!text.includes(formattedPrice)) {
     }
 
   } finally {
-  setLoading(triggerButtonId, false);
+  setLoading('btnAd', false);
+  setLoading('btnAdRegenerate', false);
   }
 }
 
