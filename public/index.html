@@ -2373,8 +2373,13 @@ const platformStrategies = {
   `
 };
 
-const platformGuidance =
-  platformStrategies[platform] || platformStrategies.WhatsApp;
+const platformGuidance = platformStrategies[platform];
+
+if (!platformGuidance) {
+  throw new Error(
+    'Please select a supported advertising platform.'
+  );
+}
 const p = `
 CUSTOMER RESEARCH:
 ${research}
