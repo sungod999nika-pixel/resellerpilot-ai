@@ -2757,7 +2757,11 @@ if (text.length > 12000) {
     'The generated advertisement is unusually long. Please regenerate.'
   );
 }
-
+if (!text.includes(formattedPrice)) {
+  throw new Error(
+    'The advertisement did not preserve the exact product price. Please regenerate.'
+  );
+}
     document.getElementById('adTag').innerText = `${platform} Ad Generated`;
     document.getElementById('adOut').innerText = text;
     document.getElementById('adCard').classList.remove('hidden');
