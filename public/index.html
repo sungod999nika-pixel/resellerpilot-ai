@@ -2221,12 +2221,33 @@ window.switchTab = switchTab;
 }
 
     async function handleAd(triggerButtonId = 'btnAd') {
-  const name = document.getElementById('adName').value.trim();
-  const price = document.getElementById('adPrice').value.trim();
-  const platform = document.getElementById('adPlatform').value;
-  const audience = document.getElementById('adAudience').value.trim() || 'General buyers';
-  const benefits = document.getElementById('adBenefits').value.trim();
+  const nameInput = document.getElementById('adName');
+const priceInput = document.getElementById('adPrice');
+const platformInput = document.getElementById('adPlatform');
+const audienceInput = document.getElementById('adAudience');
+const benefitsInput = document.getElementById('adBenefits');
 
+const errorBox = document.getElementById('adError');
+const adCard = document.getElementById('adCard');
+
+if (
+  !nameInput ||
+  !priceInput ||
+  !platformInput ||
+  !audienceInput ||
+  !benefitsInput ||
+  !errorBox ||
+  !adCard
+) {
+  console.error('Ad Generator is missing a required HTML element.');
+  return;
+}
+
+const name = nameInput.value.trim();
+const price = priceInput.value.trim();
+const platform = platformInput.value;
+const audience = audienceInput.value.trim() || 'General buyers';
+const benefits = benefitsInput.value.trim();
     // PREVENT DUPLICATE REQUESTS
   const generateButton = document.getElementById(triggerButtonId);
 
