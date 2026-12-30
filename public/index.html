@@ -2247,7 +2247,8 @@ if (
 
   // INPUT VALIDATION
   const numericPrice = Number(price);
-
+const formattedPrice =
+  `${currentCurrency}${numericPrice.toLocaleString('en-NG')}`;
   let validationError = '';
 
   if (!name) {
@@ -2596,7 +2597,7 @@ PRODUCT:
 ${name}
 
 PRICE (DISPLAY EXACTLY AS SHOWN):
-${currentCurrency}${Number(price).toLocaleString('en-NG')}
+${formattedPrice}
 
 SELECTED PLATFORM:
 ${platform}
