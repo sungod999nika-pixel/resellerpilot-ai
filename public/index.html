@@ -2384,6 +2384,7 @@ async function handleAd(triggerButtonId = 'btnAd') {
     );
 // PLATFORM-SPECIFIC ADVERTISING STRATEGY
 
+
 const platformStrategies = {
 
   WhatsApp: `
@@ -2398,9 +2399,13 @@ const platformStrategies = {
     - Keep the message personal, warm and direct.
     - Avoid sounding like a corporate advertisement.
     - Avoid excessive emojis and forced slang.
-    - Present confirmed features naturally.
-    - Display the price clearly.
+    - Present confirmed product features naturally.
+    - Explain only benefits supported by confirmed facts.
+    - Display the exact product price clearly.
     - End with a simple message-to-order CTA.
+
+    Make the message sound like a genuine
+    conversation, not a copied advertisement.
 
     Suggested length: 80–150 words.
   `,
@@ -2410,31 +2415,39 @@ const platformStrategies = {
 
     Requirements:
     - Start with a scroll-stopping opening line.
-    - Use visual, lifestyle-oriented storytelling.
     - Make the first two lines attention-grabbing.
     - Use short paragraphs for mobile readability.
+    - Use engaging storytelling based on confirmed
+      product information and the intended audience.
+    - Create visual appeal through descriptive
+      language without inventing product appearance,
+      usage experiences or performance.
     - Highlight confirmed product features naturally.
-    - Avoid unnecessary repetition.
+    - Avoid unnecessary repetition and exaggerated claims.
     - Use a few relevant emojis if appropriate.
-    - Display the price clearly.
+    - Display the exact product price clearly.
     - End with a clear DM-to-order CTA.
 
     Suggested length: 100–180 words.
   `,
 
   Facebook: `
-    FORMAT: Persuasive social media advertisement.
+    FORMAT: Persuasive Facebook advertisement.
 
     Requirements:
-    - Start with a relatable customer problem.
+    - Start with a relatable customer problem,
+      need or buying motivation.
     - Build interest through natural storytelling.
-    - Explain how confirmed product features
-      relate to the customer's needs.
+    - Connect confirmed product features to
+      customer needs only when the connection
+      is supported by the supplied information.
+    - Never imply that the product solves a problem
+      without evidence.
     - Never exaggerate product benefits.
-    - Make the advertisement informative and
-      persuasive without sounding aggressive.
+    - Make the advertisement informative,
+      relatable and persuasive without sounding aggressive.
     - Use readable paragraphs.
-    - Display the price clearly.
+    - Display the exact product price clearly.
     - End with a clear Facebook message-to-order CTA.
 
     Suggested length: 120–200 words.
@@ -2453,15 +2466,19 @@ const platformStrategies = {
     - Avoid corporate advertising language.
     - Introduce the product naturally.
     - Highlight only confirmed product features.
-    - Include the price naturally in the script.
+    - Explain benefits only when supported by
+      confirmed product information.
+    - Include the exact product price naturally.
     - End with a short, memorable ordering CTA.
 
     Do not invent visual demonstrations,
-    product performance or video footage.
+    product performance, customer reactions
+    or video footage.
 
     Suggested length: 50–100 words.
   `
 };
+
 
 const platformGuidance = platformStrategies[platform];
 
