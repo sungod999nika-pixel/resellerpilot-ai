@@ -3025,10 +3025,11 @@ while correcting the advertisement.
 Return ONLY the corrected advertisement.
 `;
 
-text = await requestAI(
-  factCheckPrompt,
-  'You are a meticulous ecommerce advertising compliance editor. Never allow unsupported product or business claims.',
-  'adError'
+let text = await requestAI(
+  p,
+  'You are an elite ecommerce advertising copywriter. Accuracy, customer psychology and persuasive clarity are your priorities.',
+  'adError',
+  'ad_generation'
 );
     // ADVERTISEMENT OUTPUT QUALITY CHECK
 
