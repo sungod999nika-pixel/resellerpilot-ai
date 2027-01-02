@@ -2977,11 +2977,22 @@ if (!text.includes(formattedPrice)) {
     'The advertisement did not preserve the exact product price. Please regenerate.'
   );
 }
-    document.getElementById('adTag').innerText = `${platform} Ad Generated`;
-    document.getElementById('adOut').innerText = text;
-    document.getElementById('adCard').classList.remove('hidden');
+    
+const adTag = document.getElementById('adTag');
+const adOut = document.getElementById('adOut');
 
-    showToast('Ad ready!');
+if (!adTag || !adOut) {
+  throw new Error(
+    'The advertisement output area is missing. Please refresh and try again.'
+  );
+}
+
+adTag.innerText = `${platform} Ad Generated`;
+adOut.innerText = text.trim();
+adCard.classList.remove('hidden');
+
+showToast('Ad ready!');
+
 
   } catch (e) {
     const box = document.getElementById('adError');
