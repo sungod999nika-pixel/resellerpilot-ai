@@ -2321,99 +2321,108 @@ async function handleAd(triggerButtonId = 'btnAd') {
 // PLATFORM-SPECIFIC ADVERTISING STRATEGY
 
 
+
 const platformStrategies = {
 
   WhatsApp: `
-    FORMAT: Conversational sales message.
+    FORMAT: Personal WhatsApp sales conversation.
 
-    Write like a friendly Nigerian reseller talking
-    directly to a potential customer.
+    Write as a friendly reseller speaking directly
+    to a potential customer.
 
-    Requirements:
-    - Open with a natural greeting or relatable hook.
-    - Use short, easy-to-read paragraphs.
-    - Keep the message personal, warm and direct.
-    - Avoid sounding like a corporate advertisement.
+    STRUCTURE:
+    1. Start with a warm, natural greeting or relatable hook.
+    2. Introduce the product conversationally.
+    3. Highlight confirmed features naturally.
+    4. Display the exact supplied price.
+    5. Finish with a simple WhatsApp ordering CTA.
+
+    STYLE:
+    - Friendly, personal and easy to read.
+    - Use short paragraphs.
+    - Sound like a genuine conversation.
+    - Avoid formal advertising language.
     - Avoid excessive emojis and forced slang.
-    - Present confirmed product features naturally.
-    - Explain only benefits supported by confirmed facts.
-    - Display the exact product price clearly.
-    - End with a simple message-to-order CTA.
+    - Do not sound like a broadcast template.
 
-    Make the message sound like a genuine
-    conversation, not a copied advertisement.
+    Suggested length: 60–120 words.
+  `,
+
+  Instagram: `
+    FORMAT: Creative, engaging Instagram caption.
+
+    STRUCTURE:
+    1. Open with a strong, attention-grabbing hook.
+    2. Create an interesting connection with the audience.
+    3. Introduce the product naturally.
+    4. Highlight confirmed product details.
+    5. Display the exact supplied price.
+    6. End with a clear Instagram DM CTA.
+
+    STYLE:
+    - Make the opening lines especially engaging.
+    - Use natural, expressive language.
+    - Create visual appeal without inventing product appearance.
+    - Use short paragraphs and intentional spacing.
+    - Use a few relevant emojis where appropriate.
+    - Avoid generic motivational phrases.
+    - Avoid unnecessary hashtags unless requested.
 
     Suggested length: 80–150 words.
   `,
 
-  Instagram: `
-    FORMAT: Engaging Instagram caption.
-
-    Requirements:
-    - Start with a scroll-stopping opening line.
-    - Make the first two lines attention-grabbing.
-    - Use short paragraphs for mobile readability.
-    - Use engaging storytelling based on confirmed
-      product information and the intended audience.
-    - Create visual appeal through descriptive
-      language without inventing product appearance,
-      usage experiences or performance.
-    - Highlight confirmed product features naturally.
-    - Avoid unnecessary repetition and exaggerated claims.
-    - Use a few relevant emojis if appropriate.
-    - Display the exact product price clearly.
-    - End with a clear DM-to-order CTA.
-
-    Suggested length: 100–180 words.
-  `,
-
   Facebook: `
-    FORMAT: Persuasive Facebook advertisement.
+    FORMAT: Persuasive Facebook sales advertisement.
 
-    Requirements:
-    - Start with a relatable customer problem,
-      need or buying motivation.
-    - Build interest through natural storytelling.
-    - Connect confirmed product features to
-      customer needs only when the connection
-      is supported by the supplied information.
-    - Never imply that the product solves a problem
-      without evidence.
-    - Never exaggerate product benefits.
-    - Make the advertisement informative,
-      relatable and persuasive without sounding aggressive.
-    - Use readable paragraphs.
-    - Display the exact product price clearly.
-    - End with a clear Facebook message-to-order CTA.
+    STRUCTURE:
+    1. Introduce a relatable customer situation,
+       genuine need or buying motivation.
+    2. Develop the situation briefly and naturally.
+    3. Introduce the product as a relevant option
+       without claiming unverified results.
+    4. Explain its confirmed features.
+    5. Display the exact supplied price.
+    6. End with a clear Facebook Messenger CTA.
 
-    Suggested length: 120–200 words.
+    STYLE:
+    - Use relatable, meaningful storytelling.
+    - Build interest before introducing the product.
+    - Sound helpful, confident and persuasive.
+    - Use natural conversational English.
+    - Avoid lengthy introductions.
+    - Avoid repeating the same customer problem.
+    - Avoid aggressive sales language.
+
+    Suggested length: 100–160 words.
   `,
 
   TikTok: `
     FORMAT: Short spoken video advertisement script.
 
-    Write words that sound natural when spoken aloud.
+    Write dialogue that a real person can comfortably
+    speak in a short product video.
 
-    Requirements:
-    - Open with a strong spoken hook.
-    - Capture attention within the first few seconds.
-    - Use short, punchy conversational sentences.
-    - Avoid long descriptive paragraphs.
-    - Avoid corporate advertising language.
-    - Introduce the product naturally.
-    - Highlight only confirmed product features.
-    - Explain benefits only when supported by
-      confirmed product information.
-    - Include the exact product price naturally.
-    - End with a short, memorable ordering CTA.
+    STRUCTURE:
+    1. Start with an immediate spoken hook.
+    2. Introduce the product naturally.
+    3. Mention its confirmed features.
+    4. State the exact supplied price.
+    5. Finish with a short spoken CTA.
 
-    Do not invent visual demonstrations,
-    product performance, customer reactions
-    or video footage.
+    STYLE:
+    - Use short, punchy spoken sentences.
+    - Sound natural when read aloud.
+    - Avoid formal written advertising language.
+    - Avoid long descriptions and complicated phrases.
+    - Keep the pace engaging.
+    - Do not write camera directions or invent demonstrations.
+    - Do not invent customer reactions or experiences.
 
-    Suggested length: 50–100 words.
+    Suggested length: 40–80 words.
   `
+
 };
+
 
 
 const platformGuidance = platformStrategies[platform];
