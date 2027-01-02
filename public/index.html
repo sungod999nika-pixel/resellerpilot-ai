@@ -2226,71 +2226,7 @@ window.switchTab = switchTab;
   }
 }
 
-    async function handleAd(triggerButtonId = 'btnAd') {
-  const nameInput = document.getElementById('adName');
-const priceInput = document.getElementById('adPrice');
-const platformInput = document.getElementById('adPlatform');
-const audienceInput = document.getElementById('adAudience');
-const benefitsInput = document.getElementById('adBenefits');
-
-const errorBox = document.getElementById('adError');
-adCard.classList.add('hidden');
-
-if (
-  !nameInput ||
-  !priceInput ||
-  !platformInput ||
-  !audienceInput ||
-  !benefitsInput ||
-  !errorBox ||
-  !adCard
-) {
-  console.error('Ad Generator is missing a required HTML element.');
-  return;
-}
-
-const name = nameInput.value.trim();
-const price = priceInput.value.trim();
-const platform = platformInput.value;
-const audience = audienceInput.value.trim() || 'General buyers';
-const benefits = benefitsInput.value.trim();
-    // PREVENT DUPLICATE REQUESTS
-  const generateButton = document.getElementById(triggerButtonId);
-
-  const mainAdButton = document.getElementById('btnAd');
-const regenerateAdButton = document.getElementById('btnAdRegenerate');
-
-if (
-  !generateButton ||
-  mainAdButton?.disabled ||
-  regenerateAdButton?.disabled
-) return;
-
-  // CLEAR PREVIOUS ERRORS
-  const errorBox = document.getElementById('adError');
-
-  errorBox.textContent = '';
-  errorBox.classList.add('hidden');
-
-  // INPUT VALIDATION
-  const numericPrice = Number(price);
-const formattedPrice =
-  `${currentCurrency}${numericPrice.toLocaleString('en-NG')}`;
-  let validationError = '';
-
-  if (!name) {
-    validationError = 'Please enter the product name.';
-  } 
-  else if (name.length > 300) {
-    validationError = 'Product name is too long.';
-  }
-  else if (!price || !Number.isFinite(numericPrice) || numericPrice <= 0) {
-    validationError = 'Please enter a valid price greater than zero.';
-  }
-  else if (!benefits) {
-    validationError = 'Please provide the confirmed product benefits.';
-  }
-  else if (benefits.length > 3000) {
+    
 async function handleAd(triggerButtonId = 'btnAd') {
 
   const nameInput = document.getElementById('adName');
